@@ -1,0 +1,898 @@
+{
+  "schema": 1,
+  "id": "user-word-corrections-20261223",
+  "baseline": "simplified",
+  "authority": "用户指定《词条修正.md》逐条修正文本文字，拼音不变；已有目标保留现有词频，不叠加。",
+  "source_sha256": "da26b1c4725c798dfe3d8c740f877040112eceed2350c3e456c0fb36cc19f17e",
+  "normalization": "仅清除目标文字中误夹的Unicode格式字符；无繁简转换。",
+  "entries": [
+    {
+      "before": "𤆵𤆵柑",
+      "code": "pa pa gan",
+      "after": "耙耙柑",
+      "existing_target_mapping": {
+        "parent_line": "309244",
+        "current_line": "30236",
+        "text": "耙耙柑",
+        "code": "pa pa gan",
+        "weight": "",
+        "storage": "explicit"
+      },
+      "historical_mapping": {
+        "parent_line": "309245",
+        "current_line": "30237",
+        "text": "𤆵𤆵柑",
+        "code": "pa pa gan",
+        "weight": "",
+        "storage": "explicit"
+      },
+      "dictionary_line": 30237,
+      "essay_line": 308445,
+      "old_frequency": 101,
+      "action": "merge_existing",
+      "frequency": 123
+    },
+    {
+      "before": "𤆵耳朵",
+      "code": "pa er duo",
+      "after": "耙耳朵",
+      "existing_target_mapping": {
+        "parent_line": "309227",
+        "current_line": "30231",
+        "text": "耙耳朵",
+        "code": "pa er duo",
+        "weight": "",
+        "storage": "explicit"
+      },
+      "historical_mapping": {
+        "parent_line": "309228",
+        "current_line": "30232",
+        "text": "𤆵耳朵",
+        "code": "pa er duo",
+        "weight": "",
+        "storage": "explicit"
+      },
+      "dictionary_line": 30232,
+      "essay_line": 308428,
+      "old_frequency": 101,
+      "action": "merge_existing",
+      "frequency": 123
+    },
+    {
+      "before": "斑点叉尾𫚔",
+      "code": "ban dian cha wei hui",
+      "after": "斑点叉尾鮰",
+      "historical_mapping": {
+        "parent_line": "406727",
+        "current_line": "41239",
+        "text": "斑点叉尾𫚔",
+        "code": "ban dian cha wei hui",
+        "weight": "",
+        "storage": "explicit"
+      },
+      "dictionary_line": 41239,
+      "essay_line": 405755,
+      "old_frequency": 1226,
+      "action": "rename",
+      "frequency": 1226
+    },
+    {
+      "before": "痴儿𫘤女",
+      "code": "chi er ai nv",
+      "after": "痴儿騃女",
+      "historical_mapping": {
+        "parent_line": "443809",
+        "current_line": "48220",
+        "text": "痴儿𫘤女",
+        "code": "chi er ai nv",
+        "weight": "",
+        "storage": "explicit"
+      },
+      "dictionary_line": 48220,
+      "essay_line": 442788,
+      "old_frequency": 45,
+      "action": "rename",
+      "frequency": 45
+    },
+    {
+      "before": "痴男𫘤女",
+      "code": "chi nan ai nv",
+      "after": "痴男騃女",
+      "historical_mapping": {
+        "parent_line": "443963",
+        "current_line": "48240",
+        "text": "痴男𫘤女",
+        "code": "chi nan ai nv",
+        "weight": "",
+        "storage": "explicit"
+      },
+      "dictionary_line": 48240,
+      "essay_line": 442942,
+      "old_frequency": 52,
+      "action": "rename",
+      "frequency": 52
+    },
+    {
+      "before": "𫓩𫓩铮铮",
+      "code": "cong cong zheng zheng",
+      "after": "琮琮铮铮",
+      "historical_mapping": {
+        "parent_line": "446321",
+        "current_line": "49651",
+        "text": "𫓩𫓩铮铮",
+        "code": "cong cong zheng zheng",
+        "weight": "",
+        "storage": "explicit"
+      },
+      "dictionary_line": 49651,
+      "essay_line": 445293,
+      "old_frequency": 52,
+      "action": "rename",
+      "frequency": 52
+    },
+    {
+      "before": "副铗𧈢",
+      "code": "fu jia ba",
+      "after": "副铗鲃",
+      "historical_mapping": {
+        "parent_line": "457120",
+        "current_line": "55399",
+        "text": "副铗𧈢",
+        "code": "fu jia ba",
+        "weight": "",
+        "storage": "explicit"
+      },
+      "dictionary_line": 55399,
+      "essay_line": 456067,
+      "old_frequency": 52,
+      "action": "rename",
+      "frequency": 52
+    },
+    {
+      "before": "旱地㺀𤝽",
+      "code": "han di hu lv",
+      "after": "旱地㺀狚",
+      "historical_mapping": {
+        "parent_line": "291561",
+        "current_line": "28674",
+        "text": "旱地㺀𤝽",
+        "code": "han di hu lv",
+        "weight": "",
+        "storage": "explicit"
+      },
+      "dictionary_line": 28674,
+      "essay_line": 290784,
+      "old_frequency": 123,
+      "action": "rename",
+      "frequency": 123
+    },
+    {
+      "before": "红烧𫚔鱼",
+      "code": "hong shao hui yu",
+      "after": "红烧鮰鱼",
+      "historical_mapping": {
+        "parent_line": "292849",
+        "current_line": "28789",
+        "text": "红烧𫚔鱼",
+        "code": "hong shao hui yu",
+        "weight": "",
+        "storage": "explicit"
+      },
+      "dictionary_line": 28789,
+      "essay_line": 292070,
+      "old_frequency": 59,
+      "action": "rename",
+      "frequency": 59
+    },
+    {
+      "before": "𫚔鱼",
+      "code": "hui yu",
+      "after": "鮰鱼",
+      "historical_mapping": {
+        "parent_line": "294655",
+        "current_line": "28927",
+        "text": "𫚔鱼",
+        "code": "hui yu",
+        "weight": "",
+        "storage": "explicit"
+      },
+      "dictionary_line": 28927,
+      "essay_line": 293874,
+      "old_frequency": 111,
+      "action": "rename",
+      "frequency": 111
+    },
+    {
+      "before": "鸡𭎂",
+      "code": "ji zong",
+      "after": "鸡枞",
+      "historical_mapping": {
+        "parent_line": "296123",
+        "current_line": "29051",
+        "text": "鸡𭎂",
+        "code": "ji zong",
+        "weight": "",
+        "storage": "explicit"
+      },
+      "dictionary_line": 29051,
+      "essay_line": 295342,
+      "old_frequency": 132,
+      "action": "rename",
+      "frequency": 132
+    },
+    {
+      "before": "鸡𭎂菌",
+      "code": "ji zong jun",
+      "after": "鸡枞菌",
+      "historical_mapping": {
+        "parent_line": "296124",
+        "current_line": "29052",
+        "text": "鸡𭎂菌",
+        "code": "ji zong jun",
+        "weight": "",
+        "storage": "explicit"
+      },
+      "dictionary_line": 29052,
+      "essay_line": 295343,
+      "old_frequency": 62,
+      "action": "rename",
+      "frequency": 62
+    },
+    {
+      "before": "鸡𭎂酥",
+      "code": "ji zong su",
+      "after": "鸡枞酥",
+      "historical_mapping": {
+        "parent_line": "296125",
+        "current_line": "29053",
+        "text": "鸡𭎂酥",
+        "code": "ji zong su",
+        "weight": "",
+        "storage": "explicit"
+      },
+      "dictionary_line": 29053,
+      "essay_line": 295344,
+      "old_frequency": 22,
+      "action": "rename",
+      "frequency": 22
+    },
+    {
+      "before": "𧒽岗山",
+      "code": "lei gang shan",
+      "after": "礌岗山",
+      "historical_mapping": {
+        "parent_line": "476440",
+        "current_line": "63523",
+        "text": "𧒽岗山",
+        "code": "lei gang shan",
+        "weight": "",
+        "storage": "explicit"
+      },
+      "dictionary_line": 63523,
+      "essay_line": 475354,
+      "old_frequency": 52,
+      "action": "rename",
+      "frequency": 52
+    },
+    {
+      "before": "连尾𫚔",
+      "code": "lian wei hui",
+      "after": "连尾鮰",
+      "historical_mapping": {
+        "parent_line": "417927",
+        "current_line": "42595",
+        "text": "连尾𫚔",
+        "code": "lian wei hui",
+        "weight": "",
+        "storage": "explicit"
+      },
+      "dictionary_line": 42595,
+      "essay_line": 416951,
+      "old_frequency": 14,
+      "action": "rename",
+      "frequency": 14
+    },
+    {
+      "before": "美国𫚔",
+      "code": "mei guo hui",
+      "after": "美国鮰",
+      "historical_mapping": {
+        "parent_line": "419439",
+        "current_line": "42681",
+        "text": "美国𫚔",
+        "code": "mei guo hui",
+        "weight": "",
+        "storage": "explicit"
+      },
+      "dictionary_line": 42681,
+      "essay_line": 418462,
+      "old_frequency": 19,
+      "action": "rename",
+      "frequency": 19
+    },
+    {
+      "before": "软𤆵𤆵",
+      "code": "ruan pa pa",
+      "after": "软趴趴",
+      "existing_target_mapping": {
+        "parent_line": "314326",
+        "current_line": "",
+        "text": "软趴趴",
+        "code": "ruan pa pa",
+        "weight": "",
+        "storage": "preset"
+      },
+      "historical_mapping": {
+        "parent_line": "314327",
+        "current_line": "30675",
+        "text": "软𤆵𤆵",
+        "code": "ruan pa pa",
+        "weight": "",
+        "storage": "explicit"
+      },
+      "dictionary_line": 30675,
+      "essay_line": 313525,
+      "old_frequency": 101,
+      "action": "merge_existing",
+      "frequency": 246
+    },
+    {
+      "before": "软𤆵𤆵的",
+      "code": "ruan pa pa de",
+      "after": "软趴趴的",
+      "existing_target_mapping": {
+        "parent_line": "314328",
+        "current_line": "",
+        "text": "软趴趴的",
+        "code": "ruan pa pa de",
+        "weight": "",
+        "storage": "preset"
+      },
+      "historical_mapping": {
+        "parent_line": "314329",
+        "current_line": "30676",
+        "text": "软𤆵𤆵的",
+        "code": "ruan pa pa de",
+        "weight": "",
+        "storage": "explicit"
+      },
+      "dictionary_line": 30676,
+      "essay_line": 313527,
+      "old_frequency": 101,
+      "action": "merge_existing",
+      "frequency": 246
+    },
+    {
+      "before": "𫘤儿痴女",
+      "code": "ai er chi nv",
+      "after": "騃儿痴女",
+      "historical_mapping": {
+        "parent_line": "433919",
+        "current_line": "44231",
+        "text": "𫘤儿痴女",
+        "code": "ai er chi nv",
+        "weight": "",
+        "storage": "explicit"
+      },
+      "dictionary_line": 44231,
+      "essay_line": 432917,
+      "old_frequency": 52,
+      "action": "rename",
+      "frequency": 52
+    },
+    {
+      "before": "弯棘𮬣",
+      "code": "wan ji xian",
+      "after": "弯棘䲗",
+      "historical_mapping": {
+        "parent_line": "324732",
+        "current_line": "31627",
+        "text": "弯棘𮬣",
+        "code": "wan ji xian",
+        "weight": "",
+        "storage": "explicit"
+      },
+      "dictionary_line": 31627,
+      "essay_line": 323845,
+      "old_frequency": 11,
+      "action": "rename",
+      "frequency": 11
+    },
+    {
+      "before": "伟铗𧈢",
+      "code": "wei jia ba",
+      "after": "伟铗鲃",
+      "historical_mapping": {
+        "parent_line": "325375",
+        "current_line": "31660",
+        "text": "伟铗𧈢",
+        "code": "wei jia ba",
+        "weight": "",
+        "storage": "explicit"
+      },
+      "dictionary_line": 31660,
+      "essay_line": 324488,
+      "old_frequency": 13,
+      "action": "rename",
+      "frequency": 13
+    },
+    {
+      "before": "香斜棘𮬣",
+      "code": "xiang xie ji xian",
+      "after": "香斜棘䲗",
+      "historical_mapping": {
+        "parent_line": "329207",
+        "current_line": "31981",
+        "text": "香斜棘𮬣",
+        "code": "xiang xie ji xian",
+        "weight": "",
+        "storage": "explicit"
+      },
+      "dictionary_line": 31981,
+      "essay_line": 328316,
+      "old_frequency": 13,
+      "action": "rename",
+      "frequency": 13
+    },
+    {
+      "before": "小矛𧊕",
+      "code": "xiao mao song",
+      "after": "小矛鲉",
+      "historical_mapping": {
+        "parent_line": "329630",
+        "current_line": "32018",
+        "text": "小矛𧊕",
+        "code": "xiao mao song",
+        "weight": "",
+        "storage": "explicit"
+      },
+      "dictionary_line": 32018,
+      "essay_line": 328739,
+      "old_frequency": 44,
+      "action": "rename",
+      "frequency": 44
+    },
+    {
+      "before": "斜棘𮬣",
+      "code": "xie ji xian",
+      "after": "斜棘䲗",
+      "historical_mapping": {
+        "parent_line": "330010",
+        "current_line": "32041",
+        "text": "斜棘𮬣",
+        "code": "xie ji xian",
+        "weight": "",
+        "storage": "explicit"
+      },
+      "dictionary_line": 32041,
+      "essay_line": 329118,
+      "old_frequency": 13,
+      "action": "rename",
+      "frequency": 13
+    },
+    {
+      "before": "油鸡𭎂",
+      "code": "you ji zong",
+      "after": "油鸡枞",
+      "historical_mapping": {
+        "parent_line": "336844",
+        "current_line": "32679",
+        "text": "油鸡𭎂",
+        "code": "you ji zong",
+        "weight": "",
+        "storage": "explicit"
+      },
+      "dictionary_line": 32679,
+      "essay_line": 335937,
+      "old_frequency": 81,
+      "action": "rename",
+      "frequency": 81
+    },
+    {
+      "before": "玉佩琤𪻐",
+      "code": "yu pei cheng cong",
+      "after": "玉佩琤瑢",
+      "historical_mapping": {
+        "parent_line": "521895",
+        "current_line": "79972",
+        "text": "玉佩琤𪻐",
+        "code": "yu pei cheng cong",
+        "weight": "",
+        "storage": "explicit"
+      },
+      "dictionary_line": 79972,
+      "essay_line": 520631,
+      "old_frequency": 52,
+      "action": "rename",
+      "frequency": 52
+    },
+    {
+      "before": "云斑𫚔",
+      "code": "yun ban hui",
+      "after": "云斑鮰",
+      "historical_mapping": {
+        "parent_line": "431317",
+        "current_line": "43761",
+        "text": "云斑𫚔",
+        "code": "yun ban hui",
+        "weight": "",
+        "storage": "explicit"
+      },
+      "dictionary_line": 43761,
+      "essay_line": 430318,
+      "old_frequency": 33,
+      "action": "rename",
+      "frequency": 33
+    },
+    {
+      "before": "𤭢了",
+      "code": "cei le",
+      "after": "捽了",
+      "historical_mapping": {
+        "parent_line": "277095",
+        "current_line": "26681",
+        "text": "𤭢了",
+        "code": "cei le",
+        "weight": "",
+        "storage": "explicit"
+      },
+      "dictionary_line": 26681,
+      "essay_line": 276331,
+      "old_frequency": 1000,
+      "action": "rename",
+      "frequency": 1000
+    }
+  ],
+  "files": {
+    "wahoo_main.dict.yaml": {
+      "before_sha256": "a072f4b685c152d1291ad9a8742d6e0ca74ad2b62673b4fcad5a9aaa5aabfaa7",
+      "after_sha256": "4ebb9505b76beb686896cfe7928efdbb9ba00bf2ad462443833e378676080044",
+      "changes": [
+        {
+          "before_line": 26681,
+          "after_line": 26681,
+          "before": "𤭢了\tcei le\n",
+          "after": "捽了\tcei le\n"
+        },
+        {
+          "before_line": 28674,
+          "after_line": 28674,
+          "before": "旱地㺀𤝽\than di hu lv\n",
+          "after": "旱地㺀狚\than di hu lv\n"
+        },
+        {
+          "before_line": 28789,
+          "after_line": 28789,
+          "before": "红烧𫚔鱼\thong shao hui yu\n",
+          "after": "红烧鮰鱼\thong shao hui yu\n"
+        },
+        {
+          "before_line": 28927,
+          "after_line": 28927,
+          "before": "𫚔鱼\thui yu\n",
+          "after": "鮰鱼\thui yu\n"
+        },
+        {
+          "before_line": 29051,
+          "after_line": 29051,
+          "before": "鸡𭎂\tji zong\n",
+          "after": "鸡枞\tji zong\n"
+        },
+        {
+          "before_line": 29052,
+          "after_line": 29052,
+          "before": "鸡𭎂菌\tji zong jun\n",
+          "after": "鸡枞菌\tji zong jun\n"
+        },
+        {
+          "before_line": 29053,
+          "after_line": 29053,
+          "before": "鸡𭎂酥\tji zong su\n",
+          "after": "鸡枞酥\tji zong su\n"
+        },
+        {
+          "before_line": 30232,
+          "after_line": null,
+          "before": "𤆵耳朵\tpa er duo\n",
+          "after": ""
+        },
+        {
+          "before_line": 30237,
+          "after_line": null,
+          "before": "𤆵𤆵柑\tpa pa gan\n",
+          "after": ""
+        },
+        {
+          "before_line": 30675,
+          "after_line": null,
+          "before": "软𤆵𤆵\truan pa pa\n",
+          "after": ""
+        },
+        {
+          "before_line": 30676,
+          "after_line": null,
+          "before": "软𤆵𤆵的\truan pa pa de\n",
+          "after": ""
+        },
+        {
+          "before_line": 31627,
+          "after_line": 31623,
+          "before": "弯棘𮬣\twan ji xian\n",
+          "after": "弯棘䲗\twan ji xian\n"
+        },
+        {
+          "before_line": 31660,
+          "after_line": 31656,
+          "before": "伟铗𧈢\twei jia ba\n",
+          "after": "伟铗鲃\twei jia ba\n"
+        },
+        {
+          "before_line": 31981,
+          "after_line": 31977,
+          "before": "香斜棘𮬣\txiang xie ji xian\n",
+          "after": "香斜棘䲗\txiang xie ji xian\n"
+        },
+        {
+          "before_line": 32018,
+          "after_line": 32014,
+          "before": "小矛𧊕\txiao mao song\n",
+          "after": "小矛鲉\txiao mao song\n"
+        },
+        {
+          "before_line": 32041,
+          "after_line": 32037,
+          "before": "斜棘𮬣\txie ji xian\n",
+          "after": "斜棘䲗\txie ji xian\n"
+        },
+        {
+          "before_line": 32679,
+          "after_line": 32675,
+          "before": "油鸡𭎂\tyou ji zong\n",
+          "after": "油鸡枞\tyou ji zong\n"
+        },
+        {
+          "before_line": 41239,
+          "after_line": 41235,
+          "before": "斑点叉尾𫚔\tban dian cha wei hui\n",
+          "after": "斑点叉尾鮰\tban dian cha wei hui\n"
+        },
+        {
+          "before_line": 42595,
+          "after_line": 42591,
+          "before": "连尾𫚔\tlian wei hui\n",
+          "after": "连尾鮰\tlian wei hui\n"
+        },
+        {
+          "before_line": 42681,
+          "after_line": 42677,
+          "before": "美国𫚔\tmei guo hui\n",
+          "after": "美国鮰\tmei guo hui\n"
+        },
+        {
+          "before_line": 43761,
+          "after_line": 43757,
+          "before": "云斑𫚔\tyun ban hui\n",
+          "after": "云斑鮰\tyun ban hui\n"
+        },
+        {
+          "before_line": 44231,
+          "after_line": 44227,
+          "before": "𫘤儿痴女\tai er chi nv\n",
+          "after": "騃儿痴女\tai er chi nv\n"
+        },
+        {
+          "before_line": 48220,
+          "after_line": 48216,
+          "before": "痴儿𫘤女\tchi er ai nv\n",
+          "after": "痴儿騃女\tchi er ai nv\n"
+        },
+        {
+          "before_line": 48240,
+          "after_line": 48236,
+          "before": "痴男𫘤女\tchi nan ai nv\n",
+          "after": "痴男騃女\tchi nan ai nv\n"
+        },
+        {
+          "before_line": 49651,
+          "after_line": 49647,
+          "before": "𫓩𫓩铮铮\tcong cong zheng zheng\n",
+          "after": "琮琮铮铮\tcong cong zheng zheng\n"
+        },
+        {
+          "before_line": 55399,
+          "after_line": 55395,
+          "before": "副铗𧈢\tfu jia ba\n",
+          "after": "副铗鲃\tfu jia ba\n"
+        },
+        {
+          "before_line": 63523,
+          "after_line": 63519,
+          "before": "𧒽岗山\tlei gang shan\n",
+          "after": "礌岗山\tlei gang shan\n"
+        },
+        {
+          "before_line": 79972,
+          "after_line": 79968,
+          "before": "玉佩琤𪻐\tyu pei cheng cong\n",
+          "after": "玉佩琤瑢\tyu pei cheng cong\n"
+        }
+      ]
+    },
+    "wahoo_simplified_essay.txt": {
+      "before_sha256": "ae122fce64571f028fa8b8c594363e08380017266a76a8c56cef48cbf891c45d",
+      "after_sha256": "e61e48823de1826149ccf35836ffcce34d3f2830dd31fe5d156f0c2083a4c018",
+      "changes": [
+        {
+          "before_line": 276331,
+          "after_line": 276331,
+          "before": "𤭢了\t1000\n",
+          "after": "捽了\t1000\n"
+        },
+        {
+          "before_line": 290784,
+          "after_line": 290784,
+          "before": "旱地㺀𤝽\t123\n",
+          "after": "旱地㺀狚\t123\n"
+        },
+        {
+          "before_line": 292070,
+          "after_line": 292070,
+          "before": "红烧𫚔鱼\t59\n",
+          "after": "红烧鮰鱼\t59\n"
+        },
+        {
+          "before_line": 293874,
+          "after_line": 293874,
+          "before": "𫚔鱼\t111\n",
+          "after": "鮰鱼\t111\n"
+        },
+        {
+          "before_line": 295342,
+          "after_line": 295342,
+          "before": "鸡𭎂\t132\n",
+          "after": "鸡枞\t132\n"
+        },
+        {
+          "before_line": 295343,
+          "after_line": 295343,
+          "before": "鸡𭎂菌\t62\n",
+          "after": "鸡枞菌\t62\n"
+        },
+        {
+          "before_line": 295344,
+          "after_line": 295344,
+          "before": "鸡𭎂酥\t22\n",
+          "after": "鸡枞酥\t22\n"
+        },
+        {
+          "before_line": 308428,
+          "after_line": null,
+          "before": "𤆵耳朵\t101\n",
+          "after": ""
+        },
+        {
+          "before_line": 308445,
+          "after_line": null,
+          "before": "𤆵𤆵柑\t101\n",
+          "after": ""
+        },
+        {
+          "before_line": 313525,
+          "after_line": null,
+          "before": "软𤆵𤆵\t101\n",
+          "after": ""
+        },
+        {
+          "before_line": 313527,
+          "after_line": null,
+          "before": "软𤆵𤆵的\t101\n",
+          "after": ""
+        },
+        {
+          "before_line": 323845,
+          "after_line": 323841,
+          "before": "弯棘𮬣\t11\n",
+          "after": "弯棘䲗\t11\n"
+        },
+        {
+          "before_line": 324488,
+          "after_line": 324484,
+          "before": "伟铗𧈢\t13\n",
+          "after": "伟铗鲃\t13\n"
+        },
+        {
+          "before_line": 328316,
+          "after_line": 328312,
+          "before": "香斜棘𮬣\t13\n",
+          "after": "香斜棘䲗\t13\n"
+        },
+        {
+          "before_line": 328739,
+          "after_line": 328735,
+          "before": "小矛𧊕\t44\n",
+          "after": "小矛鲉\t44\n"
+        },
+        {
+          "before_line": 329118,
+          "after_line": 329114,
+          "before": "斜棘𮬣\t13\n",
+          "after": "斜棘䲗\t13\n"
+        },
+        {
+          "before_line": 335937,
+          "after_line": 335933,
+          "before": "油鸡𭎂\t81\n",
+          "after": "油鸡枞\t81\n"
+        },
+        {
+          "before_line": 405755,
+          "after_line": 405751,
+          "before": "斑点叉尾𫚔\t1226\n",
+          "after": "斑点叉尾鮰\t1226\n"
+        },
+        {
+          "before_line": 416951,
+          "after_line": 416947,
+          "before": "连尾𫚔\t14\n",
+          "after": "连尾鮰\t14\n"
+        },
+        {
+          "before_line": 418462,
+          "after_line": 418458,
+          "before": "美国𫚔\t19\n",
+          "after": "美国鮰\t19\n"
+        },
+        {
+          "before_line": 430318,
+          "after_line": 430314,
+          "before": "云斑𫚔\t33\n",
+          "after": "云斑鮰\t33\n"
+        },
+        {
+          "before_line": 432917,
+          "after_line": 432913,
+          "before": "𫘤儿痴女\t52\n",
+          "after": "騃儿痴女\t52\n"
+        },
+        {
+          "before_line": 442788,
+          "after_line": 442784,
+          "before": "痴儿𫘤女\t45\n",
+          "after": "痴儿騃女\t45\n"
+        },
+        {
+          "before_line": 442942,
+          "after_line": 442938,
+          "before": "痴男𫘤女\t52\n",
+          "after": "痴男騃女\t52\n"
+        },
+        {
+          "before_line": 445293,
+          "after_line": 445289,
+          "before": "𫓩𫓩铮铮\t52\n",
+          "after": "琮琮铮铮\t52\n"
+        },
+        {
+          "before_line": 456067,
+          "after_line": 456063,
+          "before": "副铗𧈢\t52\n",
+          "after": "副铗鲃\t52\n"
+        },
+        {
+          "before_line": 475354,
+          "after_line": 475350,
+          "before": "𧒽岗山\t52\n",
+          "after": "礌岗山\t52\n"
+        },
+        {
+          "before_line": 520631,
+          "after_line": 520627,
+          "before": "玉佩琤𪻐\t52\n",
+          "after": "玉佩琤瑢\t52\n"
+        }
+      ]
+    }
+  },
+  "user_followup": "用户明确要求：耙耙柑、耙耳朵、软趴趴、软趴趴的使用原有同词形词频，订正表中重复四项删除。保留本元数据中四项旧写法删除记录以便追溯。",
+  "revised_source_sha256": "cd1c03786537254b5cb52685027d35ec0c4e9e35d64ce8b55c46add19e92709c"
+}

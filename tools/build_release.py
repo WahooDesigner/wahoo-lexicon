@@ -128,6 +128,11 @@ def zip_tree(folder, archive):
 
 
 SIMPLIFIED_SUPPLEMENT_METADATA = (
+    'metadata/ice-restoration-20261227/source.lock.json',
+    'metadata/ice-restoration-20261227/records.json.gz',
+    'metadata/mixed-code-routing-word-corrections-20261223.json',
+    'metadata/user-word-corrections-20261223.json',
+    'metadata/mixed-code-routing-compaction-20261221.json',
     'metadata/equivalent-compaction-20261221/source.lock.json',
     'metadata/equivalent-compaction-20261221/records.tsv.gz',
     'metadata/mixed-code-routing-arrows-20261220.json',
@@ -396,6 +401,7 @@ def build(destination, *, archives=True):
             label = '朙月繁体' if baseline == 'traditional' else '雾凇简体'
             if baseline == 'simplified':
                 details = ('简体中文入口只导入已分流的 wahoo_main；405条英文及混合词由 wahoo_simplified_mixed 独立翻译器和 prism 加载，两表使用同一简体词频资源。请复制完整 rime/ 文件，不将混合表导入中文表。8105规范单字的全部字音记录已并入主库。升级时请移除旧方案中对 wahoo_ice_8105 和前三批候选库的导入，以免重复加载。\n\n'
+                           '补回雾凇词汇13,769条。'
                            '主词库以雾凇为基线，保留既有记录，并接入独立署名的简体新词及初始权重。'
                            'v0.6.0 新增简体词汇由豆包大模型从公开网页资料分批收集整理，经人工审核、整理，并由 CODEX 协助添加词条、调整权重。'
                            '新增词的精确来源及修改见 metadata/wahoo_main/metadata/doubao-simplified-20261215/。'
@@ -405,9 +411,9 @@ def build(destination, *, archives=True):
                            '百分比是相对基础值的乘数，不是读音概率，原始估值属性保持不变。'
                            '请完整复制配套词频表和入口字典；单字基础词频继承同字最高原权重，较低读音按百分比保留，原零权重保留为0%。'
                            '呣 m 原始权重为空，仍留空且不虚构词频；单字来源快照保存在 metadata/wahoo_ice_8105/，不再作为独立运行词库加载。'
-                           '当前简体主表精简为136,679条显式记录；480,478条普通读音记录由配套词频在编译时生成，词形、读音和基础值保持原状。'
+                           '当前简体主表保留139,557条显式记录；491,379条普通读音记录由配套词频在编译时生成。'
                            '逐行历史来源和改动位于 metadata/wahoo_main/ 下的 provenance.tsv.gz 和 changes.json.gz；'
-                           '历史来源的output_line对应精简前快照，当前行号及自动生成记录的精确映射见 metadata/equivalent-compaction-20261221/records.tsv.gz，'
+                           '历史来源的output_line对应精简前快照，精简后的行号及自动生成记录映射见 metadata/wahoo_main/metadata/equivalent-compaction-20261221/records.tsv.gz，再按本批词形修订记录更新行号及词形，'
                            '同目录source.lock.json及公开工具支持还原精简前主表。'
                            '该目录中的 manifest.json 描述源快照，发布包文件请按根目录 build-manifest.json 核验。\n\n'
                            '规范单字取自雾凇。呣 m 取自同版本 custom_phrase.txt，保留空权重。'

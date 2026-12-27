@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "ice-restoration-20261227",
+  "baseline": "simplified",
+  "description": "补回雾凇词汇13,769条",
+  "sources": [
+    {
+      "repository": "iDvel/rime-ice",
+      "commit": "31ab2d1b4d0b12e94ec7346d9994998c4b02ff25",
+      "path": "cn_dicts/base.dict.yaml",
+      "sha256": "6b5dc3b0663526166bb11a558876b857bc5e29a3e461dd6c31907715e9428edc",
+      "url": "https://raw.githubusercontent.com/iDvel/rime-ice/31ab2d1b4d0b12e94ec7346d9994998c4b02ff25/cn_dicts/base.dict.yaml",
+      "license_scope": "GPL-3.0-only; retain upstream notices"
+    },
+    {
+      "repository": "iDvel/rime-ice",
+      "commit": "31ab2d1b4d0b12e94ec7346d9994998c4b02ff25",
+      "path": "cn_dicts/ext.dict.yaml",
+      "sha256": "08ae8f6c5a2c1a5a4413559aad22accc4abfe40a5079b94e79319e04a36dd094",
+      "url": "https://raw.githubusercontent.com/iDvel/rime-ice/31ab2d1b4d0b12e94ec7346d9994998c4b02ff25/cn_dicts/ext.dict.yaml",
+      "license_scope": "GPL-3.0-only; retain upstream notices"
+    }
+  ],
+  "records_sha256": "f1eef9db7059ca7c16fd35438281d6404773b295b5f61390a1d2f5e16efb0f47",
+  "files": {
+    "wahoo_main.dict.yaml": {
+      "before_sha256": "4ebb9505b76beb686896cfe7928efdbb9ba00bf2ad462443833e378676080044",
+      "before_bytes": 4024413,
+      "after_sha256": "17434a5e65b6746cec15a0f9199188eb8fb43a8f6c50435375a04dfa94122c16",
+      "after_bytes": 4114381
+    },
+    "wahoo_simplified_essay.txt": {
+      "before_sha256": "e61e48823de1826149ccf35836ffcce34d3f2830dd31fe5d156f0c2083a4c018",
+      "before_bytes": 9684092,
+      "after_sha256": "c3bf9bbdc81c050f99e2f895217b13e91542499c7c63a5c2684d5252172e00aa",
+      "after_bytes": 9877545
+    }
+  },
+  "counts": {
+    "words": 13769,
+    "readings": 13783,
+    "explicit_records": 2882,
+    "preset_records": 10901,
+    "percentage_records": 2
+  },
+  "selection_sha256": "e93381bfdc449a74d2c70f71df1f85d27973f11c92c3e2b01772cdd960b09f04"
+}

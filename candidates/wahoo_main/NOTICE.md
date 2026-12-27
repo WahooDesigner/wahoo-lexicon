@@ -59,3 +59,5 @@ v0.3.0 简体包使用此快照与独立规范单字表。主词库已包含前�
 精确转换见 metadata/equivalent-compaction-20261221/records.tsv.gz：parent_line对应精简前词典和provenance.tsv.gz的output_line；current_line对应当前显式主表，storage=preset的记录没有显式行号，仍保存完整原读音。根目录provenance.tsv.gz和changes.json.gz作为已锁定的历史来源保留原字节，不将其旧行号误认作当前行号。同目录source.lock.json固定输入、输出及映射哈希；公开工具tools/simplified_compaction.py可核验映射并逐字节恢复精简前主表，继续衔接既有历史来源链。
 
 当前英文／混合词分流清单更新为 metadata/mixed-code-routing-compaction-20261221.json，记录新源行号并保留parent_source_line及原始来源。历史锁、许可、署名、读音与词频估值属性保持不变。
+
+补回雾凇词汇13,769条。

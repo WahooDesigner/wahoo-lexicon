@@ -5,6 +5,7 @@ import gzip
 import hashlib
 import json
 import re
+import simplified_word_corrections
 
 METADATA = 'metadata/equivalent-compaction-20261221'
 DICTIONARY = 'wahoo_main.dict.yaml'
@@ -34,6 +35,7 @@ def raw_record(row):
 
 def reconstruct(package, data):
     """核对当前显式行及每条精确映射，恢复精简前文件。"""
+    data = simplified_word_corrections.restore_parent(package, DICTIONARY, data)
     lock = source_lock(package)
     if sha(data) != lock['dictionary']['after_sha256']:
         raise ValueError('简体精简主表与来源锁不一致')
@@ -72,6 +74,7 @@ def reconstruct(package, data):
 
 def restore_parent(package, name, data):
     """更早历史输入原样通过，仅还原本轮锁定的简体字典。"""
+    data = simplified_word_corrections.restore_parent(package, name, data)
     path = package / METADATA / 'source.lock.json'
     if name != DICTIONARY or not path.exists():
         return data
@@ -122,13 +125,13 @@ def validate(package):
     lock = source_lock(package)
     if lock['baseline'] != 'simplified':
         raise ValueError('简体精简来源基线错误')
-    current = (package / DICTIONARY).read_bytes()
+    current = simplified_word_corrections.restore_parent(package, DICTIONARY, (package / DICTIONARY).read_bytes())
     parent = reconstruct(package, current)
     for name, digest in lock['unchanged_files'].items():
-        if sha((package / name).read_bytes()) != digest:
+        if sha(simplified_word_corrections.restore_parent(package, name, (package / name).read_bytes())) != digest:
             raise ValueError('简体精简不得改变词频或历史来源：' + name)
     frequency = {}
-    for line in (package / ESSAY).read_text(encoding='utf-8').splitlines():
+    for line in simplified_word_corrections.restore_parent(package, ESSAY, (package / ESSAY).read_bytes()).decode('utf-8').splitlines():
         text, weight = line.split('\t')
         if text in frequency or not weight.isascii() or not weight.isdecimal() or any(c.isdecimal() for c in text):
             raise ValueError('简体基础词频格式、唯一性或文本无效')
@@ -182,6 +185,8 @@ def validate(package):
               'preset_texts': len(expected), 'frequency_texts': len(frequency)}
     if actual != lock['counts']:
         raise ValueError('简体精简清单数量不一致')
-    return dict(records=len(rows), words=len(frequency),
+    result = dict(records=len(rows), words=len(frequency),
                 percentage_records=sum(bool(row[2]) for row in rows),
                 unassigned_words=1, compiled_records=len(mappings), **actual)
+    import simplified_ice_restoration
+    return simplified_ice_restoration.validate(package, simplified_word_corrections.validate(package, result))

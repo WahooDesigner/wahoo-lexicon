@@ -1,7 +1,7 @@
 {
-  "version": "0.10.0",
+  "version": "0.11.0",
   "channel": "release",
-  "date": "2026-12-21",
+  "date": "2026-12-27",
   "inputs": {
     "quality/wahoo-user-exclusions-v1.json": "2a07466de88dda3eccc06fc48e2212f652dbf4d9cce3ceac1cda5b616db66319",
     "sources.lock.json": "956516af376758f9982cdb36e894f9fd8bf116eea5620731e6d4ffcc82bd4795",
@@ -9,17 +9,17 @@
     "sources-8105.lock.json": "11ba5bef55f5bbc03778afd2802103b5096e6ee7c967367108e18159666a2507",
     "candidates/wahoo_ice_8105/manifest.json": "7825338a2c3132f3b4b7721e5736a152393f44fb9208c0352d0bdd7412eca7fa",
     "data/upstream/rime-ice-chars/NOTICE.md": "4724e178c674528bc3fc89a144d741911f732e5f1b21b71c1574c77b769f2c81",
-    "candidates/wahoo_main/manifest.json": "14dc257d20d02d7ed4b6e8efb299ae76e3dbe755a6f14769c6862f38a6f40ab4",
+    "candidates/wahoo_main/manifest.json": "3c2b211100680e05b6b777a368d46dd3f2f284604b3ccb1e5f9821bedf4cce32",
     "candidates/wahoo_main_traditional/manifest.json": "0990a83da961d305e3f5a9f19b71a1b3620706b2937446a92e763871e1109c9e",
     "runtime/lua/wahoo_mixed.lua": "59e74d5628ff6603eb7b1de1a929bfc4a5f5c762512ea7e2213ab06b69117a60",
     "LICENSE": "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768",
     "runtime/NOTICE.md": "e131b31074aa248afcdf7cfce9b157520096dec513d2b9657f45e7061c728be6",
-    "docs/simplified-compaction.md": "777e40b7b646949226f60b5da526d6e064cea75c9f41f4779ebcce38f815c3e3",
+    "docs/simplified-compaction.md": "1511fea9e28dd643383eae4b29be8e3e9e3ea5cc60a0ce1c460a850f07ba7ea8",
     "docs/traditional-compaction.md": "b60da35bd1f693877aaf8bc5d4db00ff287f84bb1045ef74129b47a83762cfa8"
   },
   "dictionary_payload_sha256": {
     "luna": "016fcc8df25cb7f1572cb4ccb2fec8f3bba0b5a44fd3dfaeac2c81188a8262ea",
-    "wahoo_main": "36eec5fa08bf37bba7d3fb69cd1732528dc13d8d2c89156d5d2f3bb34d65b06b"
+    "wahoo_main": "717f9f3bc5ec4c6f9611f0b959e4ce0d3f8dc38576fddc312ea04126fdf47e78"
   },
   "baseline_policy": {
     "traditional": "luna",

@@ -1,6 +1,6 @@
 {
   "package": "wahoo_main",
-  "version": "2026.12.21",
+  "version": "2026.12.27",
   "status": "working_copy_unreleased",
   "baseline": "simplified",
   "parent_package": "wahoo_ice_batch4",
@@ -103,8 +103,8 @@
       "bytes": 412
     },
     "NOTICE.md": {
-      "sha256": "2663444da30a8e5f5b88cf3fd9c6af0996cd58946192498e60bc5722d0f45d31",
-      "bytes": 9704
+      "sha256": "f2a72e7534d07cbc3a63ac0995c8309ecff24858544c377ea85f164772b19748",
+      "bytes": 9736
     },
     "parent-snapshot.lock.json": {
       "sha256": "7376a0465b749fba10fc5c3c4acc80402133adffafa754cda6f8986dee78ab9b",
@@ -127,8 +127,8 @@
       "bytes": 412
     },
     "wahoo_main.dict.yaml": {
-      "sha256": "a072f4b685c152d1291ad9a8742d6e0ca74ad2b62673b4fcad5a9aaa5aabfaa7",
-      "bytes": 4024533
+      "sha256": "17434a5e65b6746cec15a0f9199188eb8fb43a8f6c50435375a04dfa94122c16",
+      "bytes": 4114381
     },
     "metadata/batch6-admission/LICENSE": {
       "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
@@ -191,8 +191,8 @@
       "bytes": 889
     },
     "wahoo_simplified_essay.txt": {
-      "sha256": "ae122fce64571f028fa8b8c594363e08380017266a76a8c56cef48cbf891c45d",
-      "bytes": 9684183
+      "sha256": "c3bf9bbdc81c050f99e2f895217b13e91542499c7c63a5c2684d5252172e00aa",
+      "bytes": 9877545
     },
     "metadata/frequency-migration-20261219/records.tsv.gz": {
       "sha256": "cdd22074a4ce65553428cbf20e1e459536cc6a73ada5e5616d43d00ed0af6c7e",
@@ -249,6 +249,26 @@
     "metadata/mixed-code-routing-compaction-20261221.json": {
       "sha256": "a89e1a42d35615d77f5a8c3895fdb710a251fca088491901e2b71610944ef723",
       "bytes": 408982
+    },
+    "metadata/user-word-corrections-20261223.json": {
+      "sha256": "7ecc5917417866444cc334dd84f400f3d337a74358e9d21ae3560e581b3677d6",
+      "bytes": 24572
+    },
+    "metadata/mixed-code-routing-word-corrections-20261223.json": {
+      "sha256": "14db5cd9036ef9f96d18526d577ebb0b11c6cd554553d7400dc3ebfed75baf60",
+      "bytes": 442198
+    },
+    "metadata/ice-restoration-20261227/source.lock.json": {
+      "sha256": "daf50605162001895ac01c946ccf36d406ee391282603ac89c42298dda59f4ad",
+      "bytes": 1911
+    },
+    "metadata/ice-restoration-20261227/records.json.gz": {
+      "sha256": "f1eef9db7059ca7c16fd35438281d6404773b295b5f61390a1d2f5e16efb0f47",
+      "bytes": 423756
+    },
+    "metadata/mixed-code-routing-ice-restoration-20261227.json": {
+      "sha256": "b6d425ab8d11e83bec0762be8ea55e86e38da3e29d8120db2b95a3d7fdc42906",
+      "bytes": 442096
     }
   },
   "admission_sources": [
@@ -262,7 +282,8 @@
     "numeric-pinyin-aliases-20261216",
     "wahoo_ice_8105",
     "mixed-admission-20261220",
-    "arrow-admission-20261220"
+    "arrow-admission-20261220",
+    "ice-restoration-20261227"
   ],
   "uncompressed": {
     "changes.json": {
@@ -279,5 +300,7 @@
   "character_integration": "metadata/character-integration-20261219/source.lock.json",
   "mixed_admission": "metadata/mixed-admission-20261220/source.lock.json",
   "symbol_admission": "metadata/arrow-admission-20261220.json",
-  "equivalent_compaction": "metadata/equivalent-compaction-20261221/source.lock.json"
+  "equivalent_compaction": "metadata/equivalent-compaction-20261221/source.lock.json",
+  "word_corrections": "metadata/user-word-corrections-20261223.json",
+  "ice_restoration": "metadata/ice-restoration-20261227/source.lock.json"
 }
