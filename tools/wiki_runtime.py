@@ -43,7 +43,7 @@ def verify(root):
     model=json.loads((meta/'model.json').read_text('utf-8')); data=frequency.load(meta/'records.tsv.gz')
     if sha(meta/'records.tsv.gz') != model['records_sha256']: raise ValueError('词频证据锁不符')
     initial, methods, _ = frequency.estimate(data,model['fallback'],model['scale'])
-    values, reasons=frequency.calibrate(data,model['alpha'],initial,model['cap'])
+    values, reasons=frequency.calibrate(data,frequency.validate_scale(module,model),initial)
     if [(p['词条'],p['拼音']) for p in data] != [(p['词条'],p['拼音']) for p in prov]:
         raise ValueError('词频证据覆盖不符')
     for p in data:
@@ -114,7 +114,7 @@ def build(folder,lock,helpers):
 
 复制完整rime/到独立Rime测试用户目录，部署并选择“万豪维基”。已存在default.custom.yaml时请自行合并方案列表，勿直接覆盖。此独立方案只服务本模块词条；无需修改已安装的日常简繁方案。完整加载说明见docs/wiki-loading.md。
 
-词频来自本批万豪自制工具对语料逐词统计后的估值；证据不足者最后补基础值10。估值不等于实际输入次数。词频资源wahoo_wiki_essay.txt与两个运行词典必须配套部署，不能把完整源表与分流表重复加载。
+词频来自本批万豪自制工具对语料逐词统计后的估值；证据不足者最后补初值10，再统一乘2.853889匹配简体主库尺度（最终基础值29）。估值不等于实际输入次数。词频资源wahoo_wiki_essay.txt与两个运行词典必须配套部署，不能把完整源表与分流表重复加载。
 
 最小方案关闭用户学习和补全，依赖支持模块自动加载及Component.ScriptTranslator的librime-lua。lua/wahoo_mixed.lua只过滤混合词组句候选，源码随包提供，采用LGPL第3版；模块许可、署名及GPL引用全文见licenses/。
 

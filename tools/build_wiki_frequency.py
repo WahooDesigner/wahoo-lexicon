@@ -1,6 +1,6 @@
-"""万豪维基词频复算：只使用本项目自制工具生成的逐词正文统计。"""
+"""万豪维基词频复算：自制工具正文统计与简体主库尺度校准。"""
 from pathlib import Path
-import argparse,csv,gzip,hashlib,json
+import argparse,csv,gzip,hashlib,json,math,statistics
 
 def estimate(rows,fallback=10,scale=1000):
     values={};methods={}
@@ -11,9 +11,34 @@ def estimate(rows,fallback=10,scale=1000):
         methods[word]='正文统计估值' if enough else '证据不足，最后补基础值'
     return values,methods,{}
 
-def calibrate(rows,alpha,initial,cap=0):
-    if alpha!=0:raise ValueError('当前模型只使用本次正文统计结果')
-    return dict(initial),{r['词条']:'采用本次正文统计结果，不叠加二次校准' for r in rows}
+def fit_scale(anchors,base):
+    groups={2:[],3:[],4:[]}
+    for row in anchors:
+        word=row['词条']
+        if (len(word) not in groups or int(row['长词优先次数'])<20 or int(row['长词优先文档数'])<10
+                or min(int(row['百科计数封顶后']),int(row['评论计数封顶后']))<3 or base.get(word,0)<=0):
+            raise ValueError('无效尺度参照词：'+word)
+        if int(hashlib.sha256(word.encode()).hexdigest()[:8],16)%5==0:continue
+        initial=max(1,round(float(row['加权每百万汉字'])*1000))
+        groups[len(word)].append(math.log(base[word]/initial))
+    if any(len(v)<30 for v in groups.values()):raise ValueError('尺度参照词不足')
+    return round(math.exp(statistics.mean(statistics.median(v) for v in groups.values())),6)
+
+def validate_scale(module,model):
+    spec=model['scale_alignment'];p=module/'metadata/initial-frequency-20261228/scale-anchors.tsv.gz'
+    if hashlib.sha256(p.read_bytes()).hexdigest()!=spec['anchors_sha256']:raise ValueError('尺度参照证据摘要不符')
+    basefile=module.parent/'wahoo_main/wahoo_simplified_essay.txt'
+    if hashlib.sha256(basefile.read_bytes()).hexdigest()!=spec['reference_sha256']:raise ValueError('简体尺度参考快照改变，需重新评估')
+    base={w:int(v) for line in basefile.read_text('utf-8-sig').splitlines() if '	' in line and not line.startswith('#') for w,v in [line.split('	')[:2]]}
+    anchors=load(p)
+    if len(anchors)!=len({r['词条'] for r in anchors}):raise ValueError('重复尺度参照词')
+    if fit_scale(anchors,base)!=spec['coefficient']:raise ValueError('尺度系数复算不符')
+    return spec['coefficient']
+
+def calibrate(rows,coefficient,initial):
+    if not math.isfinite(coefficient) or coefficient<=0:raise ValueError('无效尺度系数')
+    reason=f'与简体主库同语料参照词统一尺度校准，倍率{coefficient:.6f}'
+    return {w:max(1,round(v*coefficient)) for w,v in initial.items()},{r['词条']:reason for r in rows}
 
 def load(path):
     with gzip.open(path,'rt',encoding='utf-8',newline='') as f:return list(csv.DictReader(f,delimiter='\t'))
@@ -28,7 +53,7 @@ def main():
     rows=load(p)
     if len(rows)!=len({r['词条'] for r in rows}):raise ValueError('重复词条')
     initial,methods,_=estimate(rows,model['fallback'],model['scale'])
-    values,reasons=calibrate(rows,model['alpha'],initial,model['cap'])
+    values,reasons=calibrate(rows,validate_scale(args.module,model),initial)
     for row in rows:
         word=row['词条']
         if any(c.isdecimal() for c in word) or not row['拼音']:raise ValueError('词形或拼音无效')

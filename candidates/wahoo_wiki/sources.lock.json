@@ -20,7 +20,8 @@
     "只输出两列，不设置固定权重或百分比",
     "全部输入记录和匹配类别保留在逐条来源中",
     "2026-12-28：仅增加独立基础词频及字典引用；数据行与来源行号原样保留",
-    "2026-12-28：正式独立入库；词频由万豪自制工具统计语料生成，最后补基础值；补齐标题署名证据、许可与精确混合词分流，词形拼音不变。"
+    "2026-12-28：正式独立入库；词频由万豪自制工具统计语料生成，最后补基础值；补齐标题署名证据、许可与精确混合词分流，词形拼音不变。",
+    "2026-12-28：正文初值统一乘2.853889作简体主库尺度校准，基础兜底值同尺度换算；词形拼音及主库原值不变。"
   ],
   "许可状态": "本模块标题资料整理、项目拼音、基础词频及逐词证据按CC-BY-SA-4.0发布，保留对应标题资料的必要署名。",
   "文件": {
@@ -28,10 +29,13 @@
       "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5"
     },
     "metadata/initial-frequency-20261228/model.json": {
-      "sha256": "5c9021ac86424afebcc7f6aa46e2accc34b36b4f7dba3752b5f5921f83a00a7f"
+      "sha256": "3c263745e8958a5e66c9b9cfed831fdd085b960be34c1401811c1223dee1f120"
     },
     "metadata/initial-frequency-20261228/records.tsv.gz": {
-      "sha256": "fb19f291c834c3bae897194f1b6ece7a67a88657106e19a9ea7bddf6fce78570"
+      "sha256": "660871ff44f30124e840d0e703bb2ef0307eeb6fbbdadfa7324c8510cd37576c"
+    },
+    "metadata/initial-frequency-20261228/scale-anchors.tsv.gz": {
+      "sha256": "6c618af84cc30aff0cb44caa220618954c02a93ae65c992229e9eda51a1890da"
     },
     "metadata/mixed-routing-20261228.json": {
       "sha256": "3c079aa75b5825168de0036a34b289f409f008beeae3e996166003c4772ed73b"
@@ -40,7 +44,7 @@
       "sha256": "bc9f6eb87379fa00ea80caeae5c0a17df9f73c63d151ed3e995c036b73639299"
     },
     "NOTICE.md": {
-      "sha256": "d8412dcf17a18a5bdeb837b163cbdb02806170b5671e994338fce588b6fce862"
+      "sha256": "7956e24262436256170653202021ebf0aeab037a4d7ee7504abf8163bebc7e5e"
     },
     "provenance.tsv.gz": {
       "sha256": "d566bada0939fb0953c97ede516aad2e3eeca5150cfcda232732c42f57ac0469"
@@ -49,7 +53,7 @@
       "sha256": "75427c824ee8e6406786d157f801236550272ab1963ca6ea15830f83bc62286a"
     },
     "wahoo_wiki_essay.txt": {
-      "sha256": "c0f2472f0c27d1e92f8b5d74f43ccae92806e0614572d50ed342870bc2bc8c15"
+      "sha256": "103d537a5e912388935f9d05aa5a6cee7f0759398cd7d06b083ea765915e96da"
     }
   },
   "词条原始来源": {
@@ -73,6 +77,6 @@
   "词频复现工具": {
     "路径": "tools/build_wiki_frequency.py",
     "路径基准": "仓库根目录",
-    "sha256": "fe712b2a158452249f7de1ec5674441afecf1d833ad77f98087bfe66ff786a9f"
+    "sha256": "7484f198df6f28121490f5b5d70c8033ddaa4b372c56f0377a559576a429f83c"
   }
 }
