@@ -1,0 +1,78 @@
+{
+  "字典": "wahoo_wiki",
+  "建立日期": "2026-12-28",
+  "输入工作簿": {
+    "文件名": "57,833条维基数据.xlsx",
+    "sha256": "9713daabc3e944dca1ca5ff2635cb750a75d019b8c8351523a8f33e898337b7a",
+    "工作表": [
+      "重合_同名条目",
+      "重合_仅包含出现"
+    ],
+    "输入说明": "按用户指定工作簿照录，不从其名称推定记录数量",
+    "原始来源": "中文维基词典标题数据（用户确认）",
+    "匹配字段含义": "两个工作表中的标题、标题行号、匹配类型和页面链接均为中文维基百科比对证据",
+    "工作簿整理说明": "用户移除“说明与统计”工作表；两张词条表的词形、拼音、来源字段及原行号均保持不变。"
+  },
+  "转换": [
+    "按同名标题页、标题子串页顺序提取词条和拼音",
+    "原字形和编码不变，不进行繁简转换或补音",
+    "数字词、控制字符、空编码和重复同词同音遇到即报错",
+    "只输出两列，不设置固定权重或百分比",
+    "全部输入记录和匹配类别保留在逐条来源中",
+    "2026-12-28：仅增加独立基础词频及字典引用；数据行与来源行号原样保留",
+    "2026-12-28：正式独立入库；词频由万豪自制工具统计语料生成，最后补基础值；补齐标题署名证据、许可与精确混合词分流，词形拼音不变。"
+  ],
+  "许可状态": "本模块标题资料整理、项目拼音、基础词频及逐词证据按CC-BY-SA-4.0发布，保留对应标题资料的必要署名。",
+  "文件": {
+    "LICENSE": {
+      "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5"
+    },
+    "metadata/initial-frequency-20261228/model.json": {
+      "sha256": "5c9021ac86424afebcc7f6aa46e2accc34b36b4f7dba3752b5f5921f83a00a7f"
+    },
+    "metadata/initial-frequency-20261228/records.tsv.gz": {
+      "sha256": "fb19f291c834c3bae897194f1b6ece7a67a88657106e19a9ea7bddf6fce78570"
+    },
+    "metadata/mixed-routing-20261228.json": {
+      "sha256": "3c079aa75b5825168de0036a34b289f409f008beeae3e996166003c4772ed73b"
+    },
+    "metadata/title-attribution-20261228/records.tsv.gz": {
+      "sha256": "bc9f6eb87379fa00ea80caeae5c0a17df9f73c63d151ed3e995c036b73639299"
+    },
+    "NOTICE.md": {
+      "sha256": "d8412dcf17a18a5bdeb837b163cbdb02806170b5671e994338fce588b6fce862"
+    },
+    "provenance.tsv.gz": {
+      "sha256": "d566bada0939fb0953c97ede516aad2e3eeca5150cfcda232732c42f57ac0469"
+    },
+    "wahoo_wiki.dict.yaml": {
+      "sha256": "75427c824ee8e6406786d157f801236550272ab1963ca6ea15830f83bc62286a"
+    },
+    "wahoo_wiki_essay.txt": {
+      "sha256": "c0f2472f0c27d1e92f8b5d74f43ccae92806e0614572d50ed342870bc2bc8c15"
+    }
+  },
+  "词条原始来源": {
+    "项目": "中文维基词典",
+    "站点标识": "zhwiktionary",
+    "依据": "用户明确确认所供工作簿来源于此标题数据",
+    "文件名": "zhwiktionary-titles.gz",
+    "sha256": "1659d41def896055a1d9ceb84120ab5a9e3ea0c54f25cae7b3759dc128e224bd",
+    "下载地址": "https://dumps.wikimedia.org/zhwiktionary/latest/zhwiktionary-latest-all-titles-in-ns0.gz",
+    "快照日期": null,
+    "逐条原始来源链": "保留用户声明；仅部分词形精确命中固定维基词典快照，不声称完整重建历史筛选链。同名行号与逐条维基百科标题截取证据均公开保留。"
+  },
+  "标题比对快照": {
+    "文件名": "zhwiki-titles.gz",
+    "sha256": "45f1c5554ee48f058f9be45b9b18bfd0cb574c32edc8b4750292ffc15e2fe294",
+    "下载地址": "https://dumps.wikimedia.org/zhwiki/latest/zhwiki-latest-all-titles-in-ns0.gz",
+    "快照日期": null,
+    "说明": "未获得转储日期，以哈希固定本次本地快照；latest 地址内容可变化",
+    "用途": "中文维基百科标题比对证据，不是工作簿词条的原始采集来源"
+  },
+  "词频复现工具": {
+    "路径": "tools/build_wiki_frequency.py",
+    "路径基准": "仓库根目录",
+    "sha256": "fe712b2a158452249f7de1ec5674441afecf1d833ad77f98087bfe66ff786a9f"
+  }
+}

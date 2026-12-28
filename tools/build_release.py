@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build two versioned release archives from pinned repository inputs only."""
+"""Build independent baseline and wiki release archives from pinned repository inputs only."""
 import argparse
 import gzip
 import hashlib
@@ -25,6 +25,8 @@ import traditional_official_readings
 import traditional_missing_readings
 import traditional_shan_reading
 import traditional_compaction
+import wiki_runtime
+import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGES = {'traditional': ['luna'], 'simplified': ['wahoo_main']}
@@ -465,7 +467,7 @@ def build(destination, *, archives=True):
 
 简繁两个包分别加载，运行时不自动转换字形，不跨体系合并或转移权重。本包不包含输入法程序。
 
-本包版本为 v{version}。从 GitHub Release 下载的附件，其对应源码见该 Release 的同名 Git 标签；本地自行构建的包以实际使用的源码版本为准。项目源码及发布页面：https://github.com/WahooLexicon/wahoo-lexicon 。复现正式附件时，请检出对应标签，再使用 Python 3.12 运行 `python tools/build_release.py --output-dir reports/release-build` 构建两个 ZIP；ZIP 整包字节还可能受 Python 和压缩环境影响，内容可按 build-manifest.json 核验。
+本包版本为 v{version}。从 GitHub Release 下载的附件，其对应源码见该 Release 的同名 Git 标签；本地自行构建的包以实际使用的源码版本为准。项目源码及发布页面：https://github.com/WahooLexicon/wahoo-lexicon 。复现正式附件时，请检出对应标签，再使用 Python 3.12 运行 `python tools/build_release.py --output-dir reports/release-build` 构建三个独立 ZIP；ZIP 整包字节还可能受 Python 和压缩环境影响，内容可按 build-manifest.json 核验。
 ''')
             write(folder/'NOTICE.md', f'''# 来源与修改声明 · v{version} · {label}
 
@@ -484,6 +486,10 @@ def build(destination, *, archives=True):
                 'builder_sha256': trial.sha(Path(__file__)), 'files': files})
             if archives:
                 zip_tree(folder, stage/(folder.name+'.zip'))
+        wiki_folder = stage/f'wahoo-lexicon-{version}-wiki'
+        wiki_runtime.build(wiki_folder, lock, sys.modules[__name__])
+        if archives:
+            zip_tree(wiki_folder, stage/(wiki_folder.name+'.zip'))
         if archives:
             write(stage/'SHA256SUMS', ''.join(trial.sha(p)+'  '+p.name+'\n' for p in sorted(stage.glob('*.zip'))))
         stage.rename(destination)

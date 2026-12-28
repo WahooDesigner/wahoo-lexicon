@@ -1,0 +1,118 @@
+{
+  "source_sha256": "75427c824ee8e6406786d157f801236550272ab1963ca6ea15830f83bc62286a",
+  "criterion": "词形包含ASCII字母；编码和词频不变，中文表保留空行维持源行号",
+  "records": [
+    {
+      "source_line": 12,
+      "source_record": "KV\tkv"
+    },
+    {
+      "source_line": 13,
+      "source_record": "OpenType\topentype"
+    },
+    {
+      "source_line": 14,
+      "source_record": "PUA\tpua"
+    },
+    {
+      "source_line": 15,
+      "source_record": "UV\tuv"
+    },
+    {
+      "source_line": 16,
+      "source_record": "VI\tvi"
+    },
+    {
+      "source_line": 773,
+      "source_record": "全民K歌\tquan min k ge"
+    },
+    {
+      "source_line": 774,
+      "source_record": "单链DNA病毒\tdan lian dna bing du"
+    },
+    {
+      "source_line": 775,
+      "source_record": "卡拉OK店\tka la ok dian"
+    },
+    {
+      "source_line": 776,
+      "source_record": "双SIM卡\tshuang sim ka"
+    },
+    {
+      "source_line": 777,
+      "source_record": "双链DNA病毒\tshuang lian dna bing du"
+    },
+    {
+      "source_line": 778,
+      "source_record": "哆啦A梦\tduo la a meng"
+    },
+    {
+      "source_line": 779,
+      "source_record": "哆啦A梦大长篇\tduo la a meng da chang pian"
+    },
+    {
+      "source_line": 780,
+      "source_record": "土壤pH值\ttu rang ph zhi"
+    },
+    {
+      "source_line": 781,
+      "source_record": "大O符号\tda o fu hao"
+    },
+    {
+      "source_line": 782,
+      "source_record": "奔驰S级\tben chi s ji"
+    },
+    {
+      "source_line": 783,
+      "source_record": "甲A联赛\tjia a lian sai"
+    },
+    {
+      "source_line": 784,
+      "source_record": "甲B联赛\tjia b lian sai"
+    },
+    {
+      "source_line": 785,
+      "source_record": "硬X射线\tying x she xian"
+    },
+    {
+      "source_line": 786,
+      "source_record": "福特T型车\tfu te t xing che"
+    },
+    {
+      "source_line": 787,
+      "source_record": "私有IP\tsi you ip"
+    },
+    {
+      "source_line": 788,
+      "source_record": "类Unix系统\tlei unix xi tong"
+    },
+    {
+      "source_line": 53278,
+      "source_record": "banner\tbanner"
+    },
+    {
+      "source_line": 53279,
+      "source_record": "brief\tbrief"
+    },
+    {
+      "source_line": 53280,
+      "source_record": "icon\ticon"
+    },
+    {
+      "source_line": 53281,
+      "source_record": "logo\tlogo"
+    },
+    {
+      "source_line": 53705,
+      "source_record": "U型场地技巧\tu xing chang di ji qiao"
+    },
+    {
+      "source_line": 53706,
+      "source_record": "中国A股\tzhong guo a gu"
+    },
+    {
+      "source_line": 53707,
+      "source_record": "哆啦A梦电影\tduo la a meng dian ying"
+    }
+  ]
+}

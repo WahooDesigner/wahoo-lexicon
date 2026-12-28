@@ -2,11 +2,13 @@
 
 面向中文输入法的开放词库。仓库名称：**wahoo-lexicon**。
 
-当前发布版本为 **v0.11.0**。朙月作为繁体基线，雾凇作为简体基线，分别构建和加载。旧 `dist/` 保留最初的朙月基线；复现历史发行内容请使用对应 Git 标签。
+当前发布版本为 **v0.12.0**。朙月作为繁体基线，雾凇作为简体基线，分别构建和加载。旧 `dist/` 保留最初的朙月基线；复现历史发行内容请使用对应 Git 标签。
 
 v0.10.0精简两套主库的显式源码：能够完整等价生成的普通读音改由各自独立词频表在 RIME 编译时生成，基础词频保持不变。保留基础编码、读音例外、特定读音百分比、英文／混合词及维持候选顺序所需的显式记录。
 
-补回雾凇词汇13,769条。
+v0.12.0正式加入独立的[维基来源词库](candidates/wahoo_wiki/NOTICE.md)：57,833条词形与项目拼音，配套逐词估值的独立词频；英文／混合词独立分流，原简繁主库数据保持。数据采用CC BY-SA 4.0，来源、署名和参考许可随包提供。安装方法见[维基模块加载说明](docs/wiki-loading.md)。
+
+v0.11.0补回雾凇词汇13,769条。
 
 | 内容 | 简体 | 繁体 |
 | --- | ---: | ---: |
@@ -29,10 +31,11 @@ v0.10.0同步接入已审校的繁体单字字形、读音与百分比修订，�
 python tools/build_release.py --output-dir reports/release-build
 ```
 
-从仓库中锁定的源文件及修正元数据构建，无需任何历史报告。输出两个独立包：
+从仓库中锁定的源文件及修正元数据构建，无需任何历史报告。输出三个独立包：
 
-- `wahoo-lexicon-0.11.0-traditional.zip`：已整理并审校的朙月繁体工作副本及配套 essay。
-- `wahoo-lexicon-0.11.0-simplified.zip`：已合并8105规范单字的万豪主词库、独立混合词表及配套词频。
+- `wahoo-lexicon-0.12.0-wiki.zip`：独立维基来源词库、词频、混合词分流及“万豪维基”最小方案。
+- `wahoo-lexicon-0.12.0-traditional.zip`：已整理并审校的朙月繁体工作副本及配套 essay。
+- `wahoo-lexicon-0.12.0-simplified.zip`：已合并8105规范单字的万豪主词库、独立混合词表及配套词频。
 
 从旧版升级时，请注意繁体词频文件已改名为 `wahoo_traditional_essay.txt`，简体方案显示“万豪简体”，繁体方案显示“萬豪繁體”。方案标识保持不变。
 
@@ -46,7 +49,7 @@ Lua 模块采用 GNU LGPL 第3版，发行包提供 `licenses/wahoo-runtime/LICE
 
 每个包包括带版本号的词典、最小 Rime 测试配置、逐记录映射、许可及构建文件哈希。请分别使用独立测试用户目录；不合并简繁、运行时不自动转字形、不跨体系转移权重。繁体词典及 essay 已按批准方案完成 OpenCC s2t 字形整理与本体系内去重，词典保留精确字形例外并接入历史审校决定；发布构建核验固定工作副本并按精确记录分流加载，无需安装 OpenCC。未启用间隔号补充。数据源包含的不可编码记录可能产生继承警告。
 
-[版本锁](release.json)、[修正配置](quality/wahoo-release-overrides-v0.2.0.json)与[用户排除配置](quality/wahoo-user-exclusions-v1.json)可复现发布内容。仅两个词库 ZIP 及 `SHA256SUMS` 属于下载资产。
+[版本锁](release.json)、[修正配置](quality/wahoo-release-overrides-v0.2.0.json)与[用户排除配置](quality/wahoo-user-exclusions-v1.json)可复现发布内容。仅三个词库 ZIP 及 `SHA256SUMS` 属于下载资产。
 
 ## 初始基线
 
@@ -98,10 +101,10 @@ translator:
 ## 目录
 
 ```text
-candidates/          简体/繁体主词库工作副本、历史候选、逐条来源与许可全文
+candidates/          简体/繁体主词库、独立维基来源模块、历史候选、逐条来源与许可全文
 data/upstream/       原样上游数据、许可和作者声明
 sources.lock.json    初始朙月基线的上游提交号、路径和校验值
-tools/build_release.py  正式简体/繁体发行包构建入口
+tools/build_release.py  正式简体/繁体及独立维基模块发行包构建入口
 tools/build.py          历史朙月基线构建与结构校验
 dist/                历史朙月基线生成数据及配套许可、作者和来源材料
 reports/             构建时本地生成，不随仓库分发
@@ -120,6 +123,7 @@ ROADMAP.md           后续质量建设计划
 | 简体主词库、配套 `wahoo_simplified_essay.txt` 及其发行词典 | 以雾凇拼音（iDvel/rime-ice）为基线，按 **GPL-3.0-only（仅 GNU GPL 第 3 版）** 发布；筛选、修订、拆表及词频迁移不将其改为 LGPL。见[简体来源与修改说明](candidates/wahoo_main/NOTICE.md)及[GPL 许可全文](candidates/wahoo_main/LICENSE)。 |
 | 繁体朙月基线词库及配套词频 | 来自 rime/rime-luna-pinyin 与 rime/rime-essay，沿用 **LGPL 第 3 版**；见[繁体来源与修改说明](candidates/wahoo_main_traditional/NOTICE.md)。 |
 | 本项目原创工具、说明及朙月基线修改 | 按根 [LICENSE](LICENSE) 中的 LGPL 第 3 版发布，不替代雾凇衍生数据的 GPL-3.0-only。 |
+| 独立维基来源模块、项目拼音、独立词频及逐词证据 | **CC BY-SA 4.0**，不替代简繁基线许可；见[来源与署名](candidates/wahoo_wiki/NOTICE.md)及[许可全文](candidates/wahoo_wiki/LICENSE)。 |
 | 其他第三方材料 | 保留各自适用许可与署名；例如规范单字映射采用 Unicode License V3。 |
 
 各部分保留上游作者声明、许可证和文件内致谢，详见 [NOTICE.md](NOTICE.md)。LGPL 引用的 GPL 第 3 版全文另见 [licenses/GPL-3.0.txt](licenses/GPL-3.0.txt)。本项目不会把第三方数据重新声明为无条件授权，也不对任意闭源集成方式作合规保证。
