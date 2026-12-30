@@ -21,12 +21,28 @@
     "全部输入记录和匹配类别保留在逐条来源中",
     "2026-12-28：仅增加独立基础词频及字典引用；数据行与来源行号原样保留",
     "2026-12-28：正式独立入库；词频由万豪自制工具统计语料生成，最后补基础值；补齐标题署名证据、许可与精确混合词分流，词形拼音不变。",
-    "2026-12-28：正文初值统一乘2.853889作简体主库尺度校准，基础兜底值同尺度换算；词形拼音及主库原值不变。"
+    "2026-12-28：正文初值统一乘2.853889作简体主库尺度校准，基础兜底值同尺度换算；词形拼音及主库原值不变。",
+    "2026-12-30：按用户授权追加6743个同名维基标题词形及项目拼音，独立统计本批词频并按既有倍率校准；初始57833词及词频不变。"
   ],
   "许可状态": "本模块标题资料整理、项目拼音、基础词频及逐词证据按CC-BY-SA-4.0发布，保留对应标题资料的必要署名。",
   "文件": {
     "LICENSE": {
       "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5"
+    },
+    "metadata/admission-20261230/admission.json": {
+      "sha256": "2ab04cf07b55d68015c1cd312703cdf4b76889f0a11790f93037bed5f20ae48b"
+    },
+    "metadata/admission-20261230/frequency-model.json": {
+      "sha256": "b59bca089232cd844a56b5b9c9574a018b812df57b274e8d5eeafcf04faba27f"
+    },
+    "metadata/admission-20261230/frequency-records.tsv.gz": {
+      "sha256": "7f686540608516d09a1be26736bb01b90c6c34a68a52fc4eda44e1176aa30e86"
+    },
+    "metadata/admission-20261230/reading-adjustments.json": {
+      "sha256": "8b33e8014dfb800b155108f131f038fbccf556995d4bbcf9f1befcf32be6958b"
+    },
+    "metadata/admission-20261230/title-evidence.tsv.gz": {
+      "sha256": "24e396a7dc9991300f72f8f853cc1139e275e596db9ae2feacaa68f39a454e06"
     },
     "metadata/initial-frequency-20261228/model.json": {
       "sha256": "3c263745e8958a5e66c9b9cfed831fdd085b960be34c1401811c1223dee1f120"
@@ -40,20 +56,23 @@
     "metadata/mixed-routing-20261228.json": {
       "sha256": "3c079aa75b5825168de0036a34b289f409f008beeae3e996166003c4772ed73b"
     },
+    "metadata/mixed-routing-20261230.json": {
+      "sha256": "96939dad0e0620d39ef9a0d8196df0a7a25d74188af580d6ec9eb5b8feadada5"
+    },
     "metadata/title-attribution-20261228/records.tsv.gz": {
       "sha256": "bc9f6eb87379fa00ea80caeae5c0a17df9f73c63d151ed3e995c036b73639299"
     },
     "NOTICE.md": {
-      "sha256": "7956e24262436256170653202021ebf0aeab037a4d7ee7504abf8163bebc7e5e"
+      "sha256": "592f7f99e0a6aef48f4a682d1e6be048c43592e3c1068f7f5e5872f5e021a9fc"
     },
     "provenance.tsv.gz": {
-      "sha256": "d566bada0939fb0953c97ede516aad2e3eeca5150cfcda232732c42f57ac0469"
+      "sha256": "5f2fd41dc63b016b4af3ffe0e790c1b8e21000c5c38af462ea49791feb068d49"
     },
     "wahoo_wiki.dict.yaml": {
-      "sha256": "75427c824ee8e6406786d157f801236550272ab1963ca6ea15830f83bc62286a"
+      "sha256": "71f21a3349f824282497f8456749186496d59a5336a3ea5814cf3b14702b39fe"
     },
     "wahoo_wiki_essay.txt": {
-      "sha256": "103d537a5e912388935f9d05aa5a6cee7f0759398cd7d06b083ea765915e96da"
+      "sha256": "3730881aa5a13f1692e5ff10cbf88ef5f1a8e78645c09c318649a2fb1f688a64"
     }
   },
   "词条原始来源": {
@@ -77,6 +96,23 @@
   "词频复现工具": {
     "路径": "tools/build_wiki_frequency.py",
     "路径基准": "仓库根目录",
-    "sha256": "7484f198df6f28121490f5b5d70c8033ddaa4b372c56f0377a559576a429f83c"
-  }
+    "sha256": "0783984164794888080e3a4e2f8f936f2648f5ae711c13443c67ea32394059e7"
+  },
+  "初始批次记录数": 57833,
+  "追加批次": [
+    {
+      "id": "admission-20261230",
+      "record_count": 6743,
+      "model": "metadata/admission-20261230/frequency-model.json",
+      "frequency_records": "metadata/admission-20261230/frequency-records.tsv.gz",
+      "title_evidence": "metadata/admission-20261230/title-evidence.tsv.gz",
+      "reading_adjustments": "metadata/admission-20261230/reading-adjustments.json",
+      "admission": "metadata/admission-20261230/admission.json"
+    }
+  ],
+  "运行记录数": {
+    "chinese": 64546,
+    "mixed": 30
+  },
+  "当前分流清单": "metadata/mixed-routing-20261230.json"
 }

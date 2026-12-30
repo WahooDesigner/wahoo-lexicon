@@ -43,26 +43,48 @@ def calibrate(rows,coefficient,initial):
 def load(path):
     with gzip.open(path,'rt',encoding='utf-8',newline='') as f:return list(csv.DictReader(f,delimiter='\t'))
 
+def batch_specs(module):
+    """初始批次及追加批次分别复算，保留各批已有统计证据。"""
+    lock=json.loads((module/'sources.lock.json').read_text('utf-8'))
+    specs=[{'id':'initial-frequency-20261228','model':'metadata/initial-frequency-20261228/model.json',
+            'frequency_records':'metadata/initial-frequency-20261228/records.tsv.gz',
+            'record_count':lock.get('初始批次记录数',57833)}]+lock.get('追加批次',[])
+    if len({s['id'] for s in specs})!=len(specs):raise ValueError('重复批次')
+    for spec in specs:
+        if type(spec['record_count']) is not int or spec['record_count']<=0:raise ValueError('批次数量无效')
+        for key in ['model','frequency_records']:
+            p=(module/spec[key]).resolve()
+            if not p.is_relative_to(module.resolve()) or spec[key] not in lock['文件']:raise ValueError('批次路径未锁定')
+    return specs
+
+def reconstruct(module):
+    data=[];outputs=[];seen=set()
+    for spec in batch_specs(module):
+        model=json.loads((module/spec['model']).read_text('utf-8'));p=module/spec['frequency_records']
+        if hashlib.sha256(p.read_bytes()).hexdigest()!=model['records_sha256']:raise ValueError('正文证据摘要不符')
+        rows=load(p)
+        if len(rows)!=spec['record_count']:raise ValueError('批次记录数量不符')
+        initial,methods,_=estimate(rows,model['fallback'],model['scale'])
+        values,reasons=calibrate(rows,validate_scale(module,model),initial)
+        for row in rows:
+            word=row['词条']
+            if word in seen:raise ValueError('重复词条：'+word)
+            seen.add(word)
+            if any(c.isdecimal() for c in word) or not row['拼音']:raise ValueError('词形或拼音无效')
+            if (initial[word],methods[word],values[word],reasons[word])!=(int(row['初始词频']),row['初值依据'],int(row['最终词频']),row['校准依据']):raise ValueError('逐词复算不符：'+word)
+        result=''.join(r['词条']+'\t'+str(values[r['词条']])+'\n' for r in rows).encode('utf-8')
+        if hashlib.sha256(result).hexdigest()!=model['essay_sha256']:raise ValueError('批次词频摘要不符')
+        data.extend(rows);outputs.append(result)
+    head,body=(module/'wahoo_wiki.dict.yaml').read_text('utf-8').split('...\n',1)
+    if 'vocabulary: wahoo_wiki_essay' not in head:raise ValueError('缺失词频引用')
+    if body.splitlines()!=[r['词条']+'\t'+r['拼音'] for r in data]:raise ValueError('正文证据与词库不符')
+    return data,b''.join(outputs)
+
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--module',type=Path,default=Path(__file__).resolve().parents[1]/'candidates/wahoo_wiki')
     ap.add_argument('--output',type=Path,help='另存到尚不存在的文件')
-    args=ap.parse_args();meta=args.module/'metadata/initial-frequency-20261228'
-    model=json.loads((meta/'model.json').read_text('utf-8'));p=meta/'records.tsv.gz'
-    if hashlib.sha256(p.read_bytes()).hexdigest()!=model['records_sha256']:raise ValueError('正文证据摘要不符')
-    rows=load(p)
-    if len(rows)!=len({r['词条'] for r in rows}):raise ValueError('重复词条')
-    initial,methods,_=estimate(rows,model['fallback'],model['scale'])
-    values,reasons=calibrate(rows,validate_scale(args.module,model),initial)
-    for row in rows:
-        word=row['词条']
-        if any(c.isdecimal() for c in word) or not row['拼音']:raise ValueError('词形或拼音无效')
-        if (initial[word],methods[word],values[word],reasons[word])!=(int(row['初始词频']),row['初值依据'],int(row['最终词频']),row['校准依据']):raise ValueError('逐词复算不符：'+word)
-    head,body=(args.module/'wahoo_wiki.dict.yaml').read_text('utf-8').split('...\n',1)
-    if 'vocabulary: wahoo_wiki_essay' not in head:raise ValueError('缺失词频引用')
-    if body.splitlines()!=[r['词条']+'\t'+r['拼音'] for r in rows]:raise ValueError('正文证据与词库不符')
-    result=''.join(r['词条']+'\t'+str(values[r['词条']])+'\n' for r in rows).encode('utf-8')
-    if hashlib.sha256(result).hexdigest()!=model['essay_sha256']:raise ValueError('词频摘要不符')
+    args=ap.parse_args();rows,result=reconstruct(args.module)
     if args.output:
         with args.output.open('xb') as f:f.write(result)
     elif (args.module/'wahoo_wiki_essay.txt').read_bytes()!=result:raise ValueError('词频内容不符')
