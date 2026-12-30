@@ -109,6 +109,9 @@ def restore_parent(package, name, data=None):
 
 
 def validate(package):
+    if (package / "metadata/current-source-20261230/source.lock.json").exists():
+        import current_source
+        return current_source.validate(package)
     lock = source_lock(package)
     if sha((package / MIGRATION / 'records.tsv.gz').read_bytes()) != lock['records_sha256']:
         raise ValueError('迁移逐条记录哈希不一致')

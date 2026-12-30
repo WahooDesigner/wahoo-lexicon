@@ -1,5 +1,6 @@
 """繁体漏编词的显式整词编码、来源校验及上一阶段快照还原。"""
 import csv
+import traditional_title_admission
 import hashlib
 import io
 import json
@@ -135,7 +136,7 @@ def validate(package):
     if sha(raw) != source['sha256']:
         raise ValueError('漏编词原始词频来源不匹配')
     original = raw.decode('utf-8-sig').splitlines()
-    essay = (package / 'wahoo_traditional_essay.txt').read_bytes()
+    essay = traditional_title_admission.restore_parent(package, 'wahoo_traditional_essay.txt', (package / 'wahoo_traditional_essay.txt').read_bytes())
     if sha(essay) != revision['unchanged_essay_sha256']:
         raise ValueError('漏编词修订不应修改基础词频')
     frequencies = dict(line.split('\t') for line in essay.decode('utf-8').splitlines())

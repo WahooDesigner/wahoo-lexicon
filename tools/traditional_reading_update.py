@@ -1,4 +1,5 @@
 """2026年12月21日用户指定的26条权重审核与徵 cheng准入。"""
+import traditional_title_admission
 import hashlib
 import json
 import traditional_word_readings
@@ -56,7 +57,7 @@ def validate(package):
     keys = [tuple(line.split('\t')[:2]) for line in lines[lines.index('...') + 1:] if line]
     if len(keys) != len(set(keys)):
         raise ValueError('出现重复字音')
-    if sha((package / 'wahoo_traditional_essay.txt').read_bytes()) != revision['unchanged_essay_sha256']:
+    if sha(traditional_title_admission.restore_parent(package, 'wahoo_traditional_essay.txt', (package / 'wahoo_traditional_essay.txt').read_bytes())) != revision['unchanged_essay_sha256']:
         raise ValueError('此次修订不应修改基础词频')
     return {'reviewed_readings': 26, 'changed_records': 23, 'unchanged_records': 3, 'added_readings': 1}
 
@@ -97,6 +98,6 @@ def validate_yu(package):
     ]
     if revision['files'][dictionary]['changes'] != expected:
         raise ValueError('余读音修订超出用户指定范围')
-    if sha((package / 'wahoo_traditional_essay.txt').read_bytes()) != revision['unchanged_essay_sha256']:
+    if sha(traditional_title_admission.restore_parent(package, 'wahoo_traditional_essay.txt', (package / 'wahoo_traditional_essay.txt').read_bytes())) != revision['unchanged_essay_sha256']:
         raise ValueError('余读音修订不应改变基础词频')
     return {'changed_readings': 2}

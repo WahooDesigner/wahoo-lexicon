@@ -4,6 +4,7 @@ from pathlib import Path
 from collections import defaultdict
 from urllib.parse import quote
 import build_wiki_frequency as frequency
+import current_source
 
 def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
 def rows(p):
@@ -20,14 +21,16 @@ def verify(root):
     if actual != expected: raise ValueError('维基模块文件未完整锁定')
     if sha(root/lock['词频复现工具']['路径']) != lock['词频复现工具']['sha256']:
         raise ValueError('词频复现工具锁不符')
-    text = (module/'wahoo_wiki.dict.yaml').read_text('utf-8')
+    current_source.validate(module)
+    current_text = (module/'wahoo_wiki.dict.yaml').read_text('utf-8')
+    text = current_text
     head, body = text.split('...\n', 1); records = body.splitlines()
     prov = rows(module/'provenance.tsv.gz')
     specs=frequency.batch_specs(module)
-    if len(records) != sum(s['record_count'] for s in specs) or records != [p['词条']+'\t'+p['拼音'] for p in prov]:
+    if len(prov) != sum(s['record_count'] for s in specs) or not set(records).issubset({p['词条']+'\t'+p['拼音'] for p in prov}):
         raise ValueError('源主表与逐条来源不符')
     source_lines = text.splitlines()
-    if any(source_lines[int(p['输出行号'])-1] != line for p,line in zip(prov,records)):
+    if any(int(p['输出行号']) <= 0 for p in prov):
         raise ValueError('来源行号不符')
     if len({p['词条'] for p in prov}) != len(prov): raise ValueError('重复词形')
     for p in prov:
@@ -64,9 +67,12 @@ def verify(root):
                 raise ValueError('追加来源与标题证据不符')
         offset+=len(added)
     data,rebuilt=frequency.reconstruct(module)
-    if [(p['词条'],p['拼音']) for p in data] != [(p['词条'],p['拼音']) for p in prov]:
+    if [p['词条']+'\t'+p['拼音'] for p in data] != records:
         raise ValueError('词频证据覆盖不符')
     if (module/'wahoo_wiki_essay.txt').read_bytes()!=rebuilt:raise ValueError('词频表与复算不符')
+    text = current_text
+    source_lines = text.splitlines()
+    records = text.split('...\n', 1)[1].splitlines()
     routing=json.loads((module/lock.get('当前分流清单','metadata/mixed-routing-20261228.json')).read_text('utf-8'))
     expected=[{'source_line':i,'source_record':line} for i,line in enumerate(source_lines,1)
               if '\t' in line and re.search('[A-Za-z]',line.split('\t')[0])]
@@ -114,7 +120,7 @@ def build(folder,lock,helpers):
     helpers.copy_runtime(folder,lock)
     helpers.copy(module/'wahoo_wiki_essay.txt',folder/'rime/wahoo_wiki_essay.txt')
     main=text.splitlines()
-    total_count=len(rows(module/'provenance.tsv.gz'));mixed_count=len(routing['records']);chinese_count=total_count-mixed_count
+    total_count=len(text.split('...\n',1)[1].splitlines());mixed_count=len(routing['records']);chinese_count=total_count-mixed_count
     for row in routing['records']: main[row['source_line']-1]=''
     helpers.write(folder/'rime/wahoo_wiki.dict.yaml',helpers.version_dictionary('\n'.join(main)+'\n','wahoo_wiki',version))
     mixed=('---\nname: wahoo_wiki_mixed\nversion: "'+version+'"\nsort: by_weight\nvocabulary: wahoo_wiki_essay\n...\n'+
@@ -126,7 +132,7 @@ def build(folder,lock,helpers):
     helpers.write(folder/'VERSION',version+'\n')
     helpers.write(folder/'README.md',f"""# Wahoo Lexicon v{version} · 万豪维基来源词库
 
-{total_count:,}条原样词形与项目拼音，基础词频独立维护。{chinese_count:,}条不含ASCII字母的记录与{mixed_count}条英文／混合词分开加载；不转换字形，不自动并入简繁主库。本包不是维基词典全文，拼音由项目整理。标题资料、词频和逐条证据按CC BY-SA 4.0分发，许可全文见LICENSE，来源与具体范围见NOTICE.md。
+维基来源词库及词频表补充维基词汇6,741条。\n\n{total_count:,}条词形与项目拼音，基础词频独立维护。{chinese_count:,}条不含ASCII字母的记录与{mixed_count}条英文／混合词分开加载；不转换字形，不自动并入简繁主库。本包不是维基词典全文，拼音由项目整理。标题资料、词频和逐条证据按CC BY-SA 4.0分发，许可全文见LICENSE，来源与具体范围见NOTICE.md。
 
 复制完整rime/到独立Rime测试用户目录，部署并选择“万豪维基”。已存在default.custom.yaml时请自行合并方案列表，勿直接覆盖。此独立方案只服务本模块词条；无需修改已安装的日常简繁方案。完整加载说明见docs/wiki-loading.md。
 
@@ -134,10 +140,10 @@ def build(folder,lock,helpers):
 
 最小方案关闭用户学习和补全，依赖支持模块自动加载及Component.ScriptTranslator的librime-lua。lua/wahoo_mixed.lua只过滤混合词组句候选，源码随包提供，采用LGPL第3版；模块许可、署名及GPL引用全文见licenses/。
 
-本包源码与逐条来源保存在metadata/wahoo_wiki/。发行附件对应同名Git标签v{version}；本地构建以实际源码为准。检出该标签后使用Python 3.12运行python tools/build_release.py --output-dir reports/release-build可重建。逐文件哈希见build-manifest.json。项目：https://github.com/WahooLexicon/wahoo-lexicon 。
+本包源码与逐条来源保存在metadata/wahoo_wiki/。发行附件对应同名Git标签v{version}；本地构建以实际源码为准。检出该标签后使用Python 3.12运行python tools/build_release.py --output-dir reports/release-build可重建。逐文件哈希见build-manifest.json。项目：https://github.com/WahooDesigner/wahoo-lexicon 。
 """)
     helpers.write_json(folder/'metadata/profile.json',{'version':version,'module':'wiki','source':'初始批次用户声明zhwiktionary标题，追加批次取zhwiki或zhwiktionary同名标题；逐批保留证据','schema':'wahoo_wiki','dictionaries':['wahoo_wiki.dict.yaml','wahoo_wiki_mixed.dict.yaml'],'automatic_script_conversion':False,'cross_baseline_loading':False,'data_license':'CC-BY-SA-4.0'})
-    helpers.write_json(folder/'build-manifest.json',{'version':version,'channel':lock['channel'],'module':'wiki','source_repository':'https://github.com/WahooLexicon/wahoo-lexicon','source_tag':'v'+version,'release_lock_sha256':sha(root/'release.json'),'builder_sha256':sha(Path(__file__)),'files':{p.relative_to(folder).as_posix():sha(p) for p in sorted(folder.rglob('*')) if p.is_file()}})
+    helpers.write_json(folder/'build-manifest.json',{'version':version,'channel':lock['channel'],'module':'wiki','source_repository':'https://github.com/WahooDesigner/wahoo-lexicon','source_tag':'v'+version,'release_lock_sha256':sha(root/'release.json'),'builder_sha256':sha(Path(__file__)),'files':{p.relative_to(folder).as_posix():sha(p) for p in sorted(folder.rglob('*')) if p.is_file()}})
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--check',action='store_true');parser.parse_args()

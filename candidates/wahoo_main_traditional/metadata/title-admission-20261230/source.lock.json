@@ -1,0 +1,32 @@
+{
+  "baseline": "traditional",
+  "count": 15001,
+  "counts": {
+    "added_words": 15001,
+    "explicit_records": 3726,
+    "preset_records": 11275
+  },
+  "metadata_files": {
+    "metadata/title-admission-20261230/frequency-records.tsv.gz": "f3b365105fd879d26aa41bfdb260a231f1f6b4ef8a40e610db2e2efcdd5880d9",
+    "metadata/title-admission-20261230/LICENSE": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5",
+    "metadata/title-admission-20261230/model.json": "339f9dc2498602219fb00c7bd4355be2e818fcdaef3a8553a4e034b995567210",
+    "metadata/title-admission-20261230/NOTICE.md": "cd376606703e0e9892958586752c51da2db176fe22de956423fa10c42143add1",
+    "metadata/title-admission-20261230/records.json.gz": "e78f38e2c5a02a7ea469c51f92a083a8a07a048877080acf0be9e0a79aca7c40",
+    "metadata/title-admission-20261230/scale-anchors.tsv.gz": "7deed400e9eabc5d153ebce8934c298cfacae43315c15d9a186c4ce3a0b850a4"
+  },
+  "input_sources": {
+    "用户繁体工作表": {
+      "file": "三字词四字词合并单列 繁简分表（含用户词典） (1).xlsx",
+      "sha256": "fe42bec3bf764469da311e6aa64edcf5565b146ae033945f0c83a843ac35cb3d"
+    },
+    "前批51词": {
+      "sha256": "c834208e09c891b7598511de53c8dbd90bd12ed07217d22ce3a3fe84624985d8"
+    },
+    "zhwiki": {
+      "sha256": "45f1c5554ee48f058f9be45b9b18bfd0cb574c32edc8b4750292ffc15e2fe294"
+    },
+    "zhwiktionary": {
+      "sha256": "1659d41def896055a1d9ceb84120ab5a9e3ea0c54f25cae7b3759dc128e224bd"
+    }
+  }
+}

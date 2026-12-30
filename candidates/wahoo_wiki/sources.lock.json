@@ -33,7 +33,7 @@
       "sha256": "2ab04cf07b55d68015c1cd312703cdf4b76889f0a11790f93037bed5f20ae48b"
     },
     "metadata/admission-20261230/frequency-model.json": {
-      "sha256": "b59bca089232cd844a56b5b9c9574a018b812df57b274e8d5eeafcf04faba27f"
+      "sha256": "a61cfd801b054e97e3fcffad3adba796da5feda91c1915892e91971a09c0fac4"
     },
     "metadata/admission-20261230/frequency-records.tsv.gz": {
       "sha256": "7f686540608516d09a1be26736bb01b90c6c34a68a52fc4eda44e1176aa30e86"
@@ -44,14 +44,23 @@
     "metadata/admission-20261230/title-evidence.tsv.gz": {
       "sha256": "24e396a7dc9991300f72f8f853cc1139e275e596db9ae2feacaa68f39a454e06"
     },
+    "metadata/current-source-20261230/dictionary.tsv.gz": {
+      "sha256": "c1b1638144840f0811e3ca49b880146002447a51213179dc9f86c39acab70e42"
+    },
+    "metadata/current-source-20261230/frequency.tsv.gz": {
+      "sha256": "4514b8ab1c0fe3c202f50b625e5a600497287912ea7adb8f9da13ac728b71559"
+    },
+    "metadata/current-source-20261230/source.lock.json": {
+      "sha256": "f2cea300416fda12e05f11ac081b1940c29d73f430a2bb22eaaa7f94d2947a40"
+    },
     "metadata/initial-frequency-20261228/model.json": {
-      "sha256": "3c263745e8958a5e66c9b9cfed831fdd085b960be34c1401811c1223dee1f120"
+      "sha256": "0adf7ad62b48f85ed97c11ccaca8861415dd8bfdc39265d60f7f88a29e1af4ef"
     },
     "metadata/initial-frequency-20261228/records.tsv.gz": {
       "sha256": "660871ff44f30124e840d0e703bb2ef0307eeb6fbbdadfa7324c8510cd37576c"
     },
     "metadata/initial-frequency-20261228/scale-anchors.tsv.gz": {
-      "sha256": "6c618af84cc30aff0cb44caa220618954c02a93ae65c992229e9eda51a1890da"
+      "sha256": "d9a3d07938f88d531acde922369b59242fad8c22a1fc20229b87e470414b02d2"
     },
     "metadata/mixed-routing-20261228.json": {
       "sha256": "3c079aa75b5825168de0036a34b289f409f008beeae3e996166003c4772ed73b"
@@ -59,20 +68,23 @@
     "metadata/mixed-routing-20261230.json": {
       "sha256": "96939dad0e0620d39ef9a0d8196df0a7a25d74188af580d6ec9eb5b8feadada5"
     },
+    "metadata/mixed-routing-current-20261230.json": {
+      "sha256": "ae459ba440e2bda02f85d79df9f8c8dc5ee398799d153a97b58f335773d4d808"
+    },
     "metadata/title-attribution-20261228/records.tsv.gz": {
       "sha256": "bc9f6eb87379fa00ea80caeae5c0a17df9f73c63d151ed3e995c036b73639299"
     },
     "NOTICE.md": {
-      "sha256": "592f7f99e0a6aef48f4a682d1e6be048c43592e3c1068f7f5e5872f5e021a9fc"
+      "sha256": "c276f706c8348cd988a6bd96dc7d92836c609a30d3cd37c32c3f186c1c3a99b2"
     },
     "provenance.tsv.gz": {
       "sha256": "5f2fd41dc63b016b4af3ffe0e790c1b8e21000c5c38af462ea49791feb068d49"
     },
     "wahoo_wiki.dict.yaml": {
-      "sha256": "71f21a3349f824282497f8456749186496d59a5336a3ea5814cf3b14702b39fe"
+      "sha256": "afc887fcaec9372df6dc5609379c9e189387fdb0a8baf1342ce0b53f52b70106"
     },
     "wahoo_wiki_essay.txt": {
-      "sha256": "3730881aa5a13f1692e5ff10cbf88ef5f1a8e78645c09c318649a2fb1f688a64"
+      "sha256": "163230cb3b22213268fcb6b25cc1904ac64740f7cdc74937c5725963534b62c2"
     }
   },
   "词条原始来源": {
@@ -96,7 +108,7 @@
   "词频复现工具": {
     "路径": "tools/build_wiki_frequency.py",
     "路径基准": "仓库根目录",
-    "sha256": "0783984164794888080e3a4e2f8f936f2648f5ae711c13443c67ea32394059e7"
+    "sha256": "525c4f3ae756f572a582923f57de23bb88308e3e70853aa6cf481ca41affd165"
   },
   "初始批次记录数": 57833,
   "追加批次": [
@@ -111,8 +123,9 @@
     }
   ],
   "运行记录数": {
-    "chinese": 64546,
+    "chinese": 64535,
     "mixed": 30
   },
-  "当前分流清单": "metadata/mixed-routing-20261230.json"
+  "当前分流清单": "metadata/mixed-routing-current-20261230.json",
+  "当前来源索引": "metadata/current-source-20261230/source.lock.json"
 }

@@ -1,4 +1,5 @@
 """用户审核表指定的23条繁体字形替换及可逆来源校验。"""
+import traditional_title_admission
 import hashlib
 import json
 import traditional_percentage_update
@@ -51,7 +52,7 @@ def validate(package):
             raise ValueError('字形替换改动了拼音或权重')
         if after[1] != record['code'] or (after[2] if len(after) > 2 else '') != record['weight']:
             raise ValueError('字形替换与审核表不一致')
-    essay = (package / 'wahoo_traditional_essay.txt').read_bytes()
+    essay = traditional_title_admission.restore_parent(package, 'wahoo_traditional_essay.txt', (package / 'wahoo_traditional_essay.txt').read_bytes())
     if sha(essay) != revision['unchanged_essay_sha256']:
         raise ValueError('字形替换不应改变基础词频')
     body = (package / dictionary).read_text(encoding='utf-8').split('\n...\n', 1)[1]

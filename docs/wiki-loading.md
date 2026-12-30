@@ -1,6 +1,6 @@
 # 万豪维基来源词库的加载
 
-本模块独立维护64,576条词形与项目拼音，独立词频文件为 `wahoo_wiki_essay.txt`，数据按CC BY-SA 4.0分发。它不替代雾凇或朙月基线主表，也不自动转换为简体或繁体。标题来源、词频估值、数据许可与逐条署名见发行包 `metadata/wahoo_wiki/NOTICE.md` 或仓库 `candidates/wahoo_wiki/NOTICE.md`。
+本模块独立维护64,565条词形与项目拼音，独立词频文件为 `wahoo_wiki_essay.txt`，数据按CC BY-SA 4.0分发。它不替代雾凇或朙月基线主表，也不自动转换为简体或繁体。标题来源、词频估值、数据许可与逐条署名见发行包 `metadata/wahoo_wiki/NOTICE.md` 或仓库 `candidates/wahoo_wiki/NOTICE.md`。
 
 将本包完整 `rime/` 文件复制到独立Rime测试用户目录，部署后选择 **万豪维基**（`wahoo_wiki`）。已有用户目录不要直接覆盖 `default.custom.yaml`，应把 `wahoo_wiki` 加入自己的方案列表。主翻译器加载64,546条不含ASCII字母的记录，30条英文／混合词通过独立 `wahoo_wiki_mixed` 翻译器及prism加载；不能把混合表导入中文表。该独立方案只服务本模块收录的词，不代替完整日常中文方案。
 

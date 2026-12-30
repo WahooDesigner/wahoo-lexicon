@@ -49,11 +49,12 @@
     "coefficient": 2.853889,
     "reference": "candidates/wahoo_main/wahoo_simplified_essay.txt",
     "reference_sha256": "c3bf9bbdc81c050f99e2f895217b13e91542499c7c63a5c2684d5252172e00aa",
-    "anchors_sha256": "6c618af84cc30aff0cb44caa220618954c02a93ae65c992229e9eda51a1890da",
+    "anchors_sha256": "d9a3d07938f88d531acde922369b59242fad8c22a1fc20229b87e470414b02d2",
     "selection": "2、3、4字参照词：长词优先命中至少20次、至少10篇，百科和评论各封顶命中至少3次；主库基础值大于零。",
     "fit": "按词形SHA-256前8位模5等于0留出验证；其余逐词取主库值/正文初值的对数，各词长中位数等权平均后取exp，保留六位小数。",
     "application": "全部原正文初值和最终兜底初值均乘同一系数，四舍六入五成双取整数，最小1；不改变主库词频。",
-    "collector_sha256": "a7c7183bff2eabe4b65e89e9f6cfb57d079d976243c5215a7563b28c85987705"
+    "collector_sha256": "a7c7183bff2eabe4b65e89e9f6cfb57d079d976243c5215a7563b28c85987705",
+    "reference_commit": "83eba93e49f93cb6d0566ec856976a955d9eac10"
   },
   "批次": "admission-20261230",
   "词频摘要范围": "本批6743词的词频按追加顺序连接，不含初始批次。",

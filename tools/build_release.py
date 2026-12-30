@@ -25,7 +25,9 @@ import traditional_official_readings
 import traditional_missing_readings
 import traditional_shan_reading
 import traditional_compaction
+import traditional_title_admission
 import wiki_runtime
+import current_source
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -130,6 +132,8 @@ def zip_tree(folder, archive):
 
 
 SIMPLIFIED_SUPPLEMENT_METADATA = (
+    *current_source.FILES,
+    "metadata/mixed-code-routing-ice-restoration-20261227.json",
     'metadata/ice-restoration-20261227/source.lock.json',
     'metadata/ice-restoration-20261227/records.json.gz',
     'metadata/mixed-code-routing-word-corrections-20261223.json',
@@ -181,7 +185,7 @@ def copy_main(folder, lock):
         raise ValueError('Invalid simplified main dictionary')
     for name, entry in manifest['artifacts'].items():
         trial.check_file(source, name, entry['sha256'])
-    symbol_admission.validate(source)
+    current_source.validate(source)
     simplified_frequency.validate(source)
     check_numeric_text_policy(source/'wahoo_main.dict.yaml', dictionary=True)
     check_numeric_text_policy(source/'wahoo_simplified_essay.txt')
@@ -212,6 +216,16 @@ def copy_main(folder, lock):
 
 # Explicit asset allowlist: analysis reports are never release inputs.
 TRADITIONAL_METADATA = (
+    *current_source.FILES,
+    "metadata/mixed-code-routing-title-admission-20261230.json",
+    'metadata/mixed-code-routing-compaction-20261221.json',
+    'metadata/title-admission-20261230/source.lock.json',
+    'metadata/title-admission-20261230/records.json.gz',
+    'metadata/title-admission-20261230/model.json',
+    'metadata/title-admission-20261230/frequency-records.tsv.gz',
+    'metadata/title-admission-20261230/scale-anchors.tsv.gz',
+    'metadata/title-admission-20261230/LICENSE',
+    'metadata/title-admission-20261230/NOTICE.md',
     'metadata/equivalent-compaction-20261221/source.lock.json',
     'metadata/equivalent-compaction-20261221/records.tsv.gz',
     'metadata/mixed-code-routing-shan-reading-20261221.json',
@@ -268,6 +282,7 @@ TRADITIONAL_METADATA = (
     'metadata/frequency-policy-20261216/source.lock.json',
 )
 TRADITIONAL_LICENSES = (
+    'licenses/title-admission/LICENSE', 'licenses/title-admission/NOTICE.md',
     'licenses/luna/LICENSE', 'licenses/luna/AUTHORS',
     'licenses/essay/LICENSE', 'licenses/essay/AUTHORS',
 )
@@ -292,19 +307,8 @@ def copy_traditional(folder, lock):
     trial.check_file(source, 'wahoo_traditional_essay.txt', lock['essay_sha256'])
     check_numeric_text_policy(source/'wahoo_main_traditional.dict.yaml', dictionary=True)
     check_numeric_text_policy(source/'wahoo_traditional_essay.txt')
-    symbol_admission.validate(source)
-    traditional_compaction.validate(source)
-    traditional_shan_reading.validate(source)
-    traditional_missing_readings.validate(source)
-    traditional_official_readings.validate(source)
-    traditional_word_readings.validate(source)
-    traditional_reading_update.validate_yu(source)
-    traditional_reading_update.validate(source)
-    traditional_percentage_update.validate_followup(source)
-    traditional_percentage_update.validate(source)
-    traditional_character_replacement.validate(source)
-    traditional_user_removal.validate(source)
-    traditional_mixed_admission.validate(source)
+    current_source.validate(source)
+    traditional_title_admission.validate(source)
     for name in TRADITIONAL_METADATA:
         copy(source/name, folder/'metadata/wahoo_main_traditional'/name)
     for name in TRADITIONAL_LICENSES:
@@ -402,49 +406,22 @@ def build(destination, *, archives=True):
                 'prepared_text_conversion': lock['traditional_preparation'] if baseline == 'traditional' else None})
             label = '朙月繁体' if baseline == 'traditional' else '雾凇简体'
             if baseline == 'simplified':
-                details = ('简体中文入口只导入已分流的 wahoo_main；405条英文及混合词由 wahoo_simplified_mixed 独立翻译器和 prism 加载，两表使用同一简体词频资源。请复制完整 rime/ 文件，不将混合表导入中文表。8105规范单字的全部字音记录已并入主库。升级时请移除旧方案中对 wahoo_ice_8105 和前三批候选库的导入，以免重复加载。\n\n'
-                           '补回雾凇词汇13,769条。'
-                           '主词库以雾凇为基线，保留既有记录，并接入独立署名的简体新词及初始权重。'
-                           'v0.6.0 新增简体词汇由豆包大模型从公开网页资料分批收集整理，经人工审核、整理，并由 CODEX 协助添加词条、调整权重。'
-                           '新增词的精确来源及修改见 metadata/wahoo_main/metadata/doubao-simplified-20261215/。'
-                           '简体主词库已排除文本含阿拉伯数字的词条。'
-                           '当前构建把同词最大旧权重迁入 wahoo_simplified_essay.txt，普通词条权重留空；'
-                           '仅低于同词基值的特定读音填写继承旧权重比例的百分比。'
-                           '百分比是相对基础值的乘数，不是读音概率，原始估值属性保持不变。'
-                           '请完整复制配套词频表和入口字典；单字基础词频继承同字最高原权重，较低读音按百分比保留，原零权重保留为0%。'
-                           '呣 m 原始权重为空，仍留空且不虚构词频；单字来源快照保存在 metadata/wahoo_ice_8105/，不再作为独立运行词库加载。'
-                           '当前简体主表保留139,557条显式记录；491,379条普通读音记录由配套词频在编译时生成。'
-                           '逐行历史来源和改动位于 metadata/wahoo_main/ 下的 provenance.tsv.gz 和 changes.json.gz；'
-                           '历史来源的output_line对应精简前快照，精简后的行号及自动生成记录映射见 metadata/wahoo_main/metadata/equivalent-compaction-20261221/records.tsv.gz，再按本批词形修订记录更新行号及词形，'
-                           '同目录source.lock.json及公开工具支持还原精简前主表。'
-                           '该目录中的 manifest.json 描述源快照，发布包文件请按根目录 build-manifest.json 核验。\n\n'
-                           '规范单字取自雾凇。呣 m 取自同版本 custom_phrase.txt，保留空权重。'
-                           '字集依据 Unicode kTGH，映射沿用 Unicode License V3。雾凇数据沿用 GPL-3.0-only。')
+                details = ('简体主词库与独立词频表配套加载。405条英文及混合词通过独立翻译器和prism加载。'
+                           '当前主表与词频的逐记录来源关联见 metadata/wahoo_main/metadata/current-source-20261230/；'
+                           '既有批次来源与许可随包保留。')
             else:
-                details = ('繁体包加载已审校的朙月工作副本及其配套 essay，沿用上游 LGPL 第3版声明。'
-                           '词典和 essay 已按批准方案完成 OpenCC s2t 字形整理及本体系内去重；'
-                           '词典另有精确记录字形例外、读音修正和不收录决定。发布构建不再运行转换。\n\n'
-                           '406条英文与中英混合词由 wahoo_traditional_mixed 独立翻译器和 prism 加载，'
-                           '混合词专用拼写支持 cw、esgbg、ipjj、steamjy 等中文部分简拼。'
-                           '原编码和词频保留；请完整复制 rime/ 文件并采用随包方案，勿把两表重新合并导入。'
-                           f'中文表以空行保留未分流记录的来源行号，混合词来源映射见 metadata/wahoo_main_traditional/{traditional_runtime.ROUTING_METADATA}。\n\n'
-                           'v0.5.0 新增繁体词汇由豆包大模型从公开网页资料分批收集整理，经人工审核、整理，并由 CODEX 协助添加词条、调整权重。\n\n'
-                           'v0.7.0 清空普通补充词的字典固定权重，基础词频改由 essay 提供；原词频值保留，缺失词补充分档初始估值，并非实测频次。v0.8.0 调整 19 个词的基础词频，并排除文本含阿拉伯数字的词条。\n\n'
-                           '当前繁体主表保留68,750条显式记录，另有6,554条原显式读音由完整配套词频编译生成，基础词频不变。'
-                           '历史provenance.tsv的output_line对应精简前快照，当前行号及自动生成记录映射见 metadata/wahoo_main_traditional/metadata/equivalent-compaction-20261221/；'
-                           '同目录来源锁与公开工具支持精确还原原主表。'
-                           '逐条来源和改动见 metadata/wahoo_main_traditional/ 的 provenance.tsv、'
-                           'essay.provenance.tsv、changes.json、review_changes.json 及 metadata/ 下各补充批次。'
-                           '其中 metadata/ 保存历史来源锁和转换记录，历史路径及哈希指向当时快照；'
-                           'manifest.json 描述当前工作副本，发布文件以根目录 build-manifest.json 为准。')
+                details = ('繁体主词库及词频表补充维基词汇15,001条。\n\n'
+                           '406条英文及混合词通过独立翻译器和prism加载。'
+                           '当前主表与词频来源关联见 metadata/wahoo_main_traditional/metadata/current-source-20261230/，'
+                           '标题资料、项目拼音与词频证据见 metadata/wahoo_main_traditional/metadata/title-admission-20261230/。')
             license_scope = (
                 '本包简体主词库、英文／混合词分流表及配套 wahoo_simplified_essay.txt 以雾凇拼音为基线，'
                 '适用 GPL-3.0-only（仅 GNU GPL 第3版），许可全文见本包 LICENSE。'
                 '仓库根目录的 LGPL 声明不替代上述简体数据许可；其他第三方材料保留各自许可和署名。'
                 if baseline == 'simplified' else
-                '本包繁体朙月基线词库及配套 wahoo_traditional_essay.txt 沿用 LGPL 第3版，'
+                '本包繁体朙月基线词库及其原有词频沿用 LGPL 第3版，'
                 '许可全文见本包 LICENSE，GPL 第3版全文见 licenses/GPL-3.0.txt；'
-                '其他第三方材料保留各自许可和署名。'
+                '新增15,001条标题同名补充词及其词频适用 CC BY-SA 4.0，许可与署名见 licenses/title-admission/；逐条范围见 metadata/wahoo_main_traditional/metadata/title-admission-20261230/records.json.gz。其他第三方材料保留各自许可和署名。'
             )
             license_scope += ('\n\n运行模块 rime/lua/wahoo_mixed.lua 为 Wahoo Lexicon 项目原创，采用 GNU LGPL 第3版。'
                               '模块源码随包提供，许可全文与署名见 licenses/wahoo-runtime/LICENSE 和 '
@@ -467,7 +444,7 @@ def build(destination, *, archives=True):
 
 简繁两个包分别加载，运行时不自动转换字形，不跨体系合并或转移权重。本包不包含输入法程序。
 
-本包版本为 v{version}。从 GitHub Release 下载的附件，其对应源码见该 Release 的同名 Git 标签；本地自行构建的包以实际使用的源码版本为准。项目源码及发布页面：https://github.com/WahooLexicon/wahoo-lexicon 。复现正式附件时，请检出对应标签，再使用 Python 3.12 运行 `python tools/build_release.py --output-dir reports/release-build` 构建三个独立 ZIP；ZIP 整包字节还可能受 Python 和压缩环境影响，内容可按 build-manifest.json 核验。
+本包版本为 v{version}。从 GitHub Release 下载的附件，其对应源码见该 Release 的同名 Git 标签；本地自行构建的包以实际使用的源码版本为准。项目源码及发布页面：https://github.com/WahooDesigner/wahoo-lexicon 。复现正式附件时，请检出对应标签，再使用 Python 3.12 运行 `python tools/build_release.py --output-dir reports/release-build` 构建三个独立 ZIP；ZIP 整包字节还可能受 Python 和压缩环境影响，内容可按 build-manifest.json 核验。
 ''')
             write(folder/'NOTICE.md', f'''# 来源与修改声明 · v{version} · {label}
 
@@ -481,7 +458,7 @@ def build(destination, *, archives=True):
                      for p in sorted(folder.rglob('*')) if p.is_file()}
             write_json(folder/'build-manifest.json', {
                 'version': version, 'channel': lock['channel'], 'baseline': baseline,
-                'source_repository': 'https://github.com/WahooLexicon/wahoo-lexicon',
+                'source_repository': 'https://github.com/WahooDesigner/wahoo-lexicon',
                 'source_tag': 'v'+version if lock['channel']=='release' else None, 'release_lock_sha256': trial.sha(ROOT/'release.json'),
                 'builder_sha256': trial.sha(Path(__file__)), 'files': files})
             if archives:

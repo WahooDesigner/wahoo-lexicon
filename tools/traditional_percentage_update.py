@@ -1,4 +1,5 @@
 """用户审核表中当前仍收录的49条读音百分比修订。"""
+import traditional_title_admission
 import hashlib
 import json
 import traditional_reading_update
@@ -52,7 +53,7 @@ def validate(package):
     for change in revision['files'][dictionary]['changes']:
         if change['before'].rstrip('\n').split('\t')[:2] != change['after'].rstrip('\n').split('\t')[:2]:
             raise ValueError('百分比修订改动了词形或拼音')
-    if sha((package / 'wahoo_traditional_essay.txt').read_bytes()) != revision['unchanged_essay_sha256']:
+    if sha(traditional_title_admission.restore_parent(package, 'wahoo_traditional_essay.txt', (package / 'wahoo_traditional_essay.txt').read_bytes())) != revision['unchanged_essay_sha256']:
         raise ValueError('百分比修订不应改变基础词频')
     return {'reviewed_readings': 49, 'changed_percentages': 20, 'cleared_percentages': 21, 'unchanged': 8}
 
@@ -94,6 +95,6 @@ def validate_followup(package):
         base = row['text'] + '\t' + row['code']
         if row['after_weight'] or change['before'] != base + '\t' + row['before_weight'] + '\n' or change['after'] != base + '\n':
             raise ValueError('四条百分比清空改动了字形或读音')
-    if sha((package / 'wahoo_traditional_essay.txt').read_bytes()) != revision['unchanged_essay_sha256']:
+    if sha(traditional_title_admission.restore_parent(package, 'wahoo_traditional_essay.txt', (package / 'wahoo_traditional_essay.txt').read_bytes())) != revision['unchanged_essay_sha256']:
         raise ValueError('四条百分比清空不应修改基础词频')
     return {'cleared_percentages': 4}

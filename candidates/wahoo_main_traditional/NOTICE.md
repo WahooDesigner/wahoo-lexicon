@@ -90,3 +90,14 @@ The subsequent user-supplied supplement from 補充.txt (original filename: 补�
 本次将6,554条可等价生成的读音记录移出显式主表，保留68,750条记录及全部445,187条基础词频。原词形、读音、特定读音权重和来源归属保留，完整原记录及当前行号映射位于 `metadata/equivalent-compaction-20261221/records.tsv.gz`，同目录来源锁固定精简前后文件，公开工具支持精确还原。
 
 历史 `provenance.tsv` 的 `output_line` 对应精简前主表，须通过映射的 `parent_line/current_line` 定位当前记录；`changes.json`、`review_changes.json`与词频来源保持原字节。406条混合词继续显式维护，当前分流清单为 `metadata/mixed-code-routing-compaction-20261221.json`。源码精简不改变许可，也不减少编译后的收录范围。
+
+
+## 繁体补充词的来源与许可
+
+繁体主词库及词频表补充维基词汇15,001条。
+
+本批标题资料署名中文维基百科贡献者、中文维基词典贡献者。标题同名证据、项目补注拼音、基础词频与当前行号见 `metadata/title-admission-20261230/records.json.gz`，页面链接提供对应标题的贡献历史。标题不提供读音，项目拼音为机器辅助补注并经重点语境预审。
+
+本批可分离记录采用CC BY-SA 4.0，许可全文见同目录 `LICENSE`；朙月基线及既有词频保留原有LGPL声明。基础词频来自自制工具正文统计及繁体尺度校准，证据不足者采用逐词标注的编辑基础值，不表示实际输入次数。逐词统计证据与参数支持离线复算。
+
+当前主表与基础词频的完整来源关联见 `metadata/current-source-20261230/`；`tools/traditional_title_admission.py` 核验当前新增词形、读音、词频、自动编码与标题署名。

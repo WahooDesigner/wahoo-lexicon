@@ -1,4 +1,5 @@
 """用户指定膻 tan 改 shan 的精确修订与历史还原。"""
+import traditional_title_admission
 import hashlib
 import json
 import traditional_compaction
@@ -56,6 +57,6 @@ def validate(package):
     lines = traditional_compaction.restore_parent(package, dictionary, (package / dictionary).read_bytes()).decode('utf-8').splitlines()
     if [x for x in lines if x.startswith('膻\t')] != ['膻\tdan\t0.00%', '膻\tshan\t100.00%']:
         raise ValueError('膻的其他读音或权重发生变化')
-    if sha((package / 'wahoo_traditional_essay.txt').read_bytes()) != revision['unchanged_essay_sha256']:
+    if sha(traditional_title_admission.restore_parent(package, 'wahoo_traditional_essay.txt', (package / 'wahoo_traditional_essay.txt').read_bytes())) != revision['unchanged_essay_sha256']:
         raise ValueError('膻读音修订不得改变基础词频')
     return {'changed_readings': 1, 'weights_changed': 0}

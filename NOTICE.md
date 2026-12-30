@@ -85,3 +85,6 @@ candidates/wahoo_ice_clover_extra中的词典记录及逐条来源仅来自固�
 ## 独立维基来源模块
 
 自v0.12.0起，`candidates/wahoo_wiki/`及其独立发行数据按CC BY-SA 4.0分发。标题资料署名中文维基词典贡献者、中文维基百科贡献者；拼音由项目自行添加，词频由万豪自制工具统计语料生成。具体来源核验范围、逐条署名链接、数据许可见该目录NOTICE.md与LICENSE。独立模块不改写雾凇或朙月主库，不将其GPL/LGPL许可替换为CC许可。
+
+
+繁体主词库及词频表补充维基词汇15,001条。本批标题同名补充词、项目补注拼音和新增基础词频适用CC BY-SA 4.0；署名中文维基百科贡献者、中文维基词典贡献者。逐词范围与页面链接见 `candidates/wahoo_main_traditional/metadata/title-admission-20261230/records.json.gz`，许可全文与声明见该目录 `LICENSE`、`NOTICE.md`。朙月基线和原有词频继续保留其LGPL声明。

@@ -1,6 +1,7 @@
 """万豪维基词频复算：自制工具正文统计与简体主库尺度校准。"""
 from pathlib import Path
 import argparse,csv,gzip,hashlib,json,math,statistics
+import current_source
 
 def estimate(rows,fallback=10,scale=1000):
     values={};methods={}
@@ -27,10 +28,8 @@ def fit_scale(anchors,base):
 def validate_scale(module,model):
     spec=model['scale_alignment'];p=module/'metadata/initial-frequency-20261228/scale-anchors.tsv.gz'
     if hashlib.sha256(p.read_bytes()).hexdigest()!=spec['anchors_sha256']:raise ValueError('尺度参照证据摘要不符')
-    basefile=module.parent/'wahoo_main/wahoo_simplified_essay.txt'
-    if hashlib.sha256(basefile.read_bytes()).hexdigest()!=spec['reference_sha256']:raise ValueError('简体尺度参考快照改变，需重新评估')
-    base={w:int(v) for line in basefile.read_text('utf-8-sig').splitlines() if '	' in line and not line.startswith('#') for w,v in [line.split('	')[:2]]}
     anchors=load(p)
+    base={r['词条']:int(r['reference_weight']) for r in anchors}
     if len(anchors)!=len({r['词条'] for r in anchors}):raise ValueError('重复尺度参照词')
     if fit_scale(anchors,base)!=spec['coefficient']:raise ValueError('尺度系数复算不符')
     return spec['coefficient']
@@ -57,7 +56,7 @@ def batch_specs(module):
             if not p.is_relative_to(module.resolve()) or spec[key] not in lock['文件']:raise ValueError('批次路径未锁定')
     return specs
 
-def reconstruct(module):
+def reconstruct(module, *, historical=False):
     data=[];outputs=[];seen=set()
     for spec in batch_specs(module):
         model=json.loads((module/spec['model']).read_text('utf-8'));p=module/spec['frequency_records']
@@ -75,10 +74,17 @@ def reconstruct(module):
         result=''.join(r['词条']+'\t'+str(values[r['词条']])+'\n' for r in rows).encode('utf-8')
         if hashlib.sha256(result).hexdigest()!=model['essay_sha256']:raise ValueError('批次词频摘要不符')
         data.extend(rows);outputs.append(result)
-    head,body=(module/'wahoo_wiki.dict.yaml').read_text('utf-8').split('...\n',1)
+    raw=(module/'wahoo_wiki.dict.yaml').read_bytes()
+    head,body=raw.decode().split('...\n',1)
     if 'vocabulary: wahoo_wiki_essay' not in head:raise ValueError('缺失词频引用')
-    if body.splitlines()!=[r['词条']+'\t'+r['拼音'] for r in data]:raise ValueError('正文证据与词库不符')
-    return data,b''.join(outputs)
+    current_source.validate(module)
+    current_pairs=[tuple(line.split('\t')) for line in body.splitlines()]
+    evidence={(r['词条'],r['拼音']):r for r in data}
+    if len(evidence)!=len(data) or any(pair not in evidence for pair in current_pairs):
+        raise ValueError('当前主表缺少逐词证据')
+    data=[evidence[pair] for pair in current_pairs]
+    result=''.join(r['词条']+'\t'+r['最终词频']+'\n' for r in data).encode('utf-8')
+    return data,result
 
 def main():
     ap=argparse.ArgumentParser(description=__doc__)

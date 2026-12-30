@@ -1,0 +1,34 @@
+{
+  "package": "wahoo_wiki",
+  "date": "2026-12-30",
+  "source_references": {
+    "git:83eba93e49f93cb6d0566ec856976a955d9eac10:candidates/wahoo_wiki/wahoo_wiki.dict.yaml": {
+      "commit": "83eba93e49f93cb6d0566ec856976a955d9eac10",
+      "path": "candidates/wahoo_wiki/wahoo_wiki.dict.yaml",
+      "sha256": "71f21a3349f824282497f8456749186496d59a5336a3ea5814cf3b14702b39fe",
+      "source_line_unit": "物理行号"
+    },
+    "git:83eba93e49f93cb6d0566ec856976a955d9eac10:candidates/wahoo_wiki/wahoo_wiki_essay.txt": {
+      "commit": "83eba93e49f93cb6d0566ec856976a955d9eac10",
+      "path": "candidates/wahoo_wiki/wahoo_wiki_essay.txt",
+      "sha256": "3730881aa5a13f1692e5ff10cbf88ef5f1a8e78645c09c318649a2fb1f688a64",
+      "source_line_unit": "物理行号"
+    }
+  },
+  "counts": {
+    "records": 64565,
+    "percentage_records": 0,
+    "words": 64565,
+    "unassigned_words": 0
+  },
+  "dictionary": {
+    "file": "wahoo_wiki.dict.yaml",
+    "sha256": "afc887fcaec9372df6dc5609379c9e189387fdb0a8baf1342ce0b53f52b70106",
+    "catalog_sha256": "c1b1638144840f0811e3ca49b880146002447a51213179dc9f86c39acab70e42"
+  },
+  "frequency": {
+    "file": "wahoo_wiki_essay.txt",
+    "sha256": "163230cb3b22213268fcb6b25cc1904ac64740f7cdc74937c5725963534b62c2",
+    "catalog_sha256": "4514b8ab1c0fe3c202f50b625e5a600497287912ea7adb8f9da13ac728b71559"
+  }
+}

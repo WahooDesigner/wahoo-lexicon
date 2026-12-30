@@ -127,8 +127,8 @@
       "bytes": 412
     },
     "wahoo_main.dict.yaml": {
-      "sha256": "17434a5e65b6746cec15a0f9199188eb8fb43a8f6c50435375a04dfa94122c16",
-      "bytes": 4114381
+      "sha256": "a616ccdd9fcec7d8506d98ac67c1826023e8aac46acc196602125391db3aae4e",
+      "bytes": 4114304
     },
     "metadata/batch6-admission/LICENSE": {
       "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
@@ -191,8 +191,8 @@
       "bytes": 889
     },
     "wahoo_simplified_essay.txt": {
-      "sha256": "c3bf9bbdc81c050f99e2f895217b13e91542499c7c63a5c2684d5252172e00aa",
-      "bytes": 9877545
+      "sha256": "f476a4ffdf839b5404431f7236d4fbe8fa6ccc9a35a7bfb9e9b979363f95fef2",
+      "bytes": 9876887
     },
     "metadata/frequency-migration-20261219/records.tsv.gz": {
       "sha256": "cdd22074a4ce65553428cbf20e1e459536cc6a73ada5e5616d43d00ed0af6c7e",
@@ -269,6 +269,22 @@
     "metadata/mixed-code-routing-ice-restoration-20261227.json": {
       "sha256": "b6d425ab8d11e83bec0762be8ea55e86e38da3e29d8120db2b95a3d7fdc42906",
       "bytes": 442096
+    },
+    "metadata/current-source-20261230/source.lock.json": {
+      "sha256": "7a25d9879a5893f1e182cfeb880454c68e5863c4dda38be6ce24a0258d315db1",
+      "bytes": 1378
+    },
+    "metadata/current-source-20261230/dictionary.tsv.gz": {
+      "sha256": "68ea22b5b392ab0a64d030c2cb48ab2731b7a1b8c341b26a7598025513e8b4fd",
+      "bytes": 2503120
+    },
+    "metadata/current-source-20261230/frequency.tsv.gz": {
+      "sha256": "d7110ad398b3a84c0172f109143c7e590e1a6dde3b953668fb5ff7b4d58c3cb8",
+      "bytes": 8964262
+    },
+    "metadata/mixed-routing-current-20261230.json": {
+      "sha256": "48c93fc974d36786c1dc17a8c2ff87c90d2dfb8d7d5987e0b504eac297d99e6e",
+      "bytes": 442096
     }
   },
   "admission_sources": [
@@ -302,5 +318,7 @@
   "symbol_admission": "metadata/arrow-admission-20261220.json",
   "equivalent_compaction": "metadata/equivalent-compaction-20261221/source.lock.json",
   "word_corrections": "metadata/user-word-corrections-20261223.json",
-  "ice_restoration": "metadata/ice-restoration-20261227/source.lock.json"
+  "ice_restoration": "metadata/ice-restoration-20261227/source.lock.json",
+  "mixed_routing": "metadata/mixed-routing-current-20261230.json",
+  "current_source": "metadata/current-source-20261230/source.lock.json"
 }

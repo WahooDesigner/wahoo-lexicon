@@ -1,0 +1,38 @@
+{
+  "package": "wahoo_main_traditional",
+  "date": "2026-12-30",
+  "source_references": {
+    "git:83eba93e49f93cb6d0566ec856976a955d9eac10:candidates/wahoo_main_traditional/wahoo_main_traditional.dict.yaml": {
+      "commit": "83eba93e49f93cb6d0566ec856976a955d9eac10",
+      "path": "candidates/wahoo_main_traditional/wahoo_main_traditional.dict.yaml",
+      "sha256": "d6905207e31f13f684e88b106f8bea040d3debed097b2a8c7dc1bd28eb001390",
+      "source_line_unit": "物理行号"
+    },
+    "metadata/title-admission-20261230/records.json.gz": {
+      "sha256": "e78f38e2c5a02a7ea469c51f92a083a8a07a048877080acf0be9e0a79aca7c40",
+      "source_line_unit": "JSON记录序号，从1开始"
+    },
+    "git:83eba93e49f93cb6d0566ec856976a955d9eac10:candidates/wahoo_main_traditional/wahoo_traditional_essay.txt": {
+      "commit": "83eba93e49f93cb6d0566ec856976a955d9eac10",
+      "path": "candidates/wahoo_main_traditional/wahoo_traditional_essay.txt",
+      "sha256": "adc2c1424c2f39566016bd10a14c38b033ed0943f70f5a16638963b60428f81a",
+      "source_line_unit": "物理行号"
+    }
+  },
+  "counts": {
+    "records": 72474,
+    "percentage_records": 1971,
+    "words": 460161,
+    "unassigned_words": 20394
+  },
+  "dictionary": {
+    "file": "wahoo_main_traditional.dict.yaml",
+    "sha256": "53e36dad80e897804290b777d5d166de1096b346b9a17320fefee41a7cadf9af",
+    "catalog_sha256": "2b02e0d4381a9cacf023578dc39c7bc8a1498e2ab8cddde7f742c626257d2d8f"
+  },
+  "frequency": {
+    "file": "wahoo_traditional_essay.txt",
+    "sha256": "5b51dffd3c964a04ad7e773b835521175bd39cec6b483fa9c6cfd5c8957b1b5c",
+    "catalog_sha256": "4e2eaf1e7efffb112a749b0ec6eb665c4ab23578ebbfe4bbf86fe6354cf7c73a"
+  }
+}
